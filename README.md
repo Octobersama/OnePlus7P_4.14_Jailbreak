@@ -115,6 +115,8 @@ references/                 不入库：外部 PoC/源码快照
   pselect/PI 写原语。
 - `p2p3p/GhostLock-for-OnePlus`、`AarifZ/ghostlock-oplus` — OnePlus
   设备偏移与启动流程参考。
+- `YuKongA/ghostlock-app#324` — 4.19 vendor KernelSnitch `mm_struct` 泄漏失败
+  的现场报告；本机 4.14.190 遇到同类 KASLR 阻塞。
 - `yijiacloud/GhostLock-OPPO-PCKM00` — 4.14.180 的完整移植；本仓库的
   `research/cve-2026-43499/attempt/` 由它改写而来（符号、struct 偏移、
   sigreturn 路线、MM size 均已按本机校正）。
