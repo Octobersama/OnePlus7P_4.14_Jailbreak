@@ -1,0 +1,188 @@
+[22:12:05.362] [+] preload starting pid=6431
+
+[32m[+] [0mpreload starting pid=6431
+[32m[+] [0mstartup context pid=6431 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[22:12:05.371] uid_before=2000 gid=2000 euid=2000
+
+[22:12:05.381] [+] startup context pid=6431 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[32m[+] [0mstartup limits pid=6431 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[22:12:05.389] [+] startup limits pid=6431 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mbuild config pid=6431 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[22:12:05.401] [+] build config pid=6431 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[32m[+] [0mp0 profile pid=6431 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[22:12:05.409] [+] p0 profile pid=6431 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[22:12:07.722] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[22:12:09.442] [*] start finding collisisons
+
+[33m[*] [0mtarget    0000007d79d140e0
+[22:12:09.453] [*] target    0000007d79d140e0
+
+[33m[*] [0m  0000006a89581ec0
+[22:12:10.793] [*]   0000006a89581ec0
+
+[33m[*] [0m  0000006a89b86ee8
+[22:12:12.512] [*]   0000006a89b86ee8
+
+[33m[*] [0m  0000006a89e6c618
+[22:12:13.682] [*]   0000006a89e6c618
+
+[33m[*] [0m  0000006a89efba90
+[22:12:14.458] [*]   0000006a89efba90
+
+[33m[*] [0m  0000006a89f55d60
+[22:12:15.216] [*]   0000006a89f55d60
+
+[33m[*] [0mfound 5 collisisons
+[22:12:15.222] [*] found 5 collisisons
+
+[33m[*] [0mstart bruteforcing
+[22:12:18.012] [*] start bruteforcing
+
+[33m[*] [0m[  0] start finding mm_struct [ffffff8000000000-ffffff8100000000]
+[33m[*] [0m[  1] start finding mm_struct [ffffffc000000000-ffffffc100000000]
+[33m[*] [0m[  2] start finding mm_struct [ffffff8100000000-ffffff8200000000]
+[33m[*] [0m[  3] start finding mm_struct [ffffffc100000000-ffffffc200000000]
+[33m[*] [0m[  4] start finding mm_struct [ffffff8200000000-ffffff8300000000]
+[33m[*] [0m[  5] start finding mm_struct [ffffffc200000000-ffffffc300000000]
+[33m[*] [0m[  7] start finding mm_struct [ffffffc300000000-ffffffc400000000]
+[33m[*] [0m[  6] start finding mm_struct [ffffff8300000000-ffffff8400000000]
+[22:12:18.023] [*] [  0] start finding mm_struct [ffffff8000000000-ffffff8100000000]
+
+[22:12:18.023] [*] [  1] start finding mm_struct [ffffffc000000000-ffffffc100000000]
+
+[22:12:18.023] [*] [  2] start finding mm_struct [ffffff8100000000-ffffff8200000000]
+
+[22:12:18.023] [*] [  3] start finding mm_struct [ffffffc100000000-ffffffc200000000]
+
+[22:12:18.023] [*] [  4] start finding mm_struct [ffffff8200000000-ffffff8300000000]
+
+[22:12:18.023] [*] [  5] start finding mm_struct [ffffffc200000000-ffffffc300000000]
+
+[22:12:18.024] [*] [  7] start finding mm_struct [ffffffc300000000-ffffffc400000000]
+
+[22:12:18.024] [*] [  6] start finding mm_struct [ffffff8300000000-ffffff8400000000]
+
+[33m[*] [0mKernelSnitch child mm=ffffffc12f460380
+[22:12:19.195] [*] KernelSnitch child mm=ffffffc12f460380
+
+[33m[*] [0mdone
+[22:12:19.208] [*] done
+
+[32m[+] [0mslide child context route=pselect pid=12529 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[22:12:21.074] [+] slide child context route=pselect pid=12529 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[33m[*] [0mslide waiter pre-requeue-wait
+[22:12:21.084] [*] slide waiter pre-requeue-wait
+
+[33m[*] [0mslide waiter post-requeue-wait
+[33m[*] [0mslide waiter pre-pselect
+[22:12:24.084] [*] slide waiter post-requeue-wait
+
+[22:12:24.090] [*] slide waiter pre-pselect
+
+[33m[*] [0mslide sigreturn route done calls=1 sched_ok=1
+[22:12:24.144] [*] slide sigreturn route done calls=1 sched_ok=1
+
+[33m[*] [0mslide waiter post-pselect
+[22:12:24.152] [*] slide waiter post-pselect
+
+[31m[-] [0mslide bad leaked pointer=ea4506a4b16daf23
+[22:12:25.088] [-] slide bad leaked pointer=ea4506a4b16daf23
+
+[31m[-] [0mslide attempt 1 failed n=0 status=256
+[22:12:25.109] [-] slide attempt 1 failed n=0 status=256
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[22:12:27.585] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[22:12:29.384] [*] start finding collisisons
+
+[33m[*] [0mtarget    0000007d79d140e0
+[22:12:29.392] [*] target    0000007d79d140e0
+
+[33m[*] [0m  0000006a89a836d0
+[22:12:31.554] [*]   0000006a89a836d0
+
+[33m[*] [0m  0000006a89b31c40
+[22:12:32.368] [*]   0000006a89b31c40
+
+[33m[*] [0m  0000006a8a810338
+[22:12:35.200] [*]   0000006a8a810338
+
+[33m[*] [0m  0000006a8b0444d8
+[22:12:37.254] [*]   0000006a8b0444d8
+
+[33m[*] [0m  0000006a8bc0e328
+[22:12:39.911] [*]   0000006a8bc0e328
+
+[33m[*] [0mfound 5 collisisons
+[22:12:39.922] [*] found 5 collisisons
+
+[33m[*] [0mstart bruteforcing
+[22:12:42.687] [*] start bruteforcing
+
+[33m[*] [0m[  0] start finding mm_struct [ffffff8000000000-ffffff8100000000]
+[33m[*] [0m[  1] start finding mm_struct [ffffffc000000000-ffffffc100000000]
+[33m[*] [0m[  2] start finding mm_struct [ffffff8100000000-ffffff8200000000]
+[33m[*] [0m[  4] start finding mm_struct [ffffff8200000000-ffffff8300000000]
+[33m[*] [0m[  3] start finding mm_struct [ffffffc100000000-ffffffc200000000]
+[33m[*] [0m[  6] start finding mm_struct [ffffff8300000000-ffffff8400000000]
+[33m[*] [0m[  7] start finding mm_struct [ffffffc300000000-ffffffc400000000]
+[33m[*] [0m[  5] start finding mm_struct [ffffffc200000000-ffffffc300000000]
+[22:12:42.694] [*] [  0] start finding mm_struct [ffffff8000000000-ffffff8100000000]
+
+[22:12:42.694] [*] [  1] start finding mm_struct [ffffffc000000000-ffffffc100000000]
+
+[22:12:42.695] [*] [  2] start finding mm_struct [ffffff8100000000-ffffff8200000000]
+
+[22:12:42.696] [*] [  4] start finding mm_struct [ffffff8200000000-ffffff8300000000]
+
+[22:12:42.696] [*] [  3] start finding mm_struct [ffffffc100000000-ffffffc200000000]
+
+[22:12:42.697] [*] [  6] start finding mm_struct [ffffff8300000000-ffffff8400000000]
+
+[22:12:42.697] [*] [  7] start finding mm_struct [ffffffc300000000-ffffffc400000000]
+
+[22:12:42.698] [*] [  5] start finding mm_struct [ffffffc200000000-ffffffc300000000]
+
+[33m[*] [0mKernelSnitch child mm=ffffffc12b626580
+[22:12:43.735] [*] KernelSnitch child mm=ffffffc12b626580
+
+[33m[*] [0mdone
+[22:12:43.749] [*] done
+
+[32m[+] [0mslide child context route=pselect pid=18437 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[22:12:45.727] [+] slide child context route=pselect pid=18437 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[33m[*] [0mslide waiter pre-requeue-wait
+[22:12:45.738] [*] slide waiter pre-requeue-wait
+
+[33m[*] [0mslide waiter post-requeue-wait
+[33m[*] [0mslide waiter pre-pselect
+[22:12:48.738] [*] slide waiter post-requeue-wait
+
+[22:12:48.748] [*] slide waiter pre-pselect
+
+[33m[*] [0mslide sigreturn route done calls=1 sched_ok=1
+[22:12:48.803] [*] slide sigreturn route done calls=1 sched_ok=1
+
+[33m[*] [0mslide waiter post-pselect
+[22:12:48.810] [*] slide waiter post-pselect
+
+[31m[-] [0mslide bad leaked pointer=ea4506a4b16daf23
+[22:12:49.740] [-] slide bad leaked pointer=ea4506a4b16daf23
+
+[31m[-] [0mslide attempt 2 failed n=0 status=256
+[22:12:49.762] [-] slide attempt 2 failed n=0 status=256
+
+[31m[!] [0mslide kaslr leak failed
+[22:12:49.773] [!] slide kaslr leak failed
+
