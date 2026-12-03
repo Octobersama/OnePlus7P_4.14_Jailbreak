@@ -26,7 +26,9 @@ Evidence: `evidence/reach-dryrun-*.log`, `evidence/reach-probe-*.log`.
       `E-0x190`).
 - [x] Measure sigreturn: usable, `SIGRETURN_WAITER_OFF=0x100`.
 - [ ] Replace the fake waiter beyond the zeroed probe with the full bridge
-      (`tree_parent/right/left`, `pi_*`, `task`, `lock`).
+      (`tree_parent/right/left`, `pi_*`, `task`, `lock`). **Draft done** in
+      `research/cve-2026-43499/attempt/exploit/src/sigreturn.c`; runtime still
+      blocked on KASLR.
 - [ ] Trigger the PI walk from a thread that reads `W->pi_blocked_on` while
       the sigreturn copy is still on W's stack; use `sched_setattr`/`FUTEX_LOCK_PI`
       and verify with a named oracle, not just "no panic".
@@ -34,7 +36,8 @@ Evidence: `evidence/reach-dryrun-*.log`, `evidence/reach-probe-*.log`.
 ## P3 — write primitive
 
 - [ ] Reclaim a kernel page with the fake `rt_mutex` / `file_operations`
-      objects (socket spray or the public page-spray path).
+      objects (socket spray or the public page-spray path). The copied OPPO
+      exploit has this stage; KASLR leak currently fails before it.
 - [ ] Turn the rb-tree unlink into one controlled 8-byte write.
 - [ ] Prove read-back on a harmless target before touching SELinux.
 

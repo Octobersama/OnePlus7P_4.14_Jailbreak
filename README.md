@@ -33,6 +33,8 @@ ABI:    arm64-v8a
 | 匹配 `boot.img` 静态核对 | **完成**。提取的 `Image` banner 与设备逐字一致；`remove_waiter` 的 `mrs sp_el0` / `str xzr,[x20,#0x910]` 证明写的是 `current` |
 | pselect 栈覆盖 | **不可用**。`stack_fds` 在 `E-0x210`，waiter 在 `E-0x190`，task 在 word 22；公共 pselect 路线不适用 |
 | sigreturn 栈覆盖 | **静态可用**。`vregs` 在 `E-0x290`，`SIGRETURN_WAITER_OFF=0x100`；task/lock 在 0x130/0x138，完整 waiter 落在 0x200 copy 内 |
+| 4.14 公共实现 | 已参考 `yijiacloud/GhostLock-OPPO-PCKM00`（4.14.180），并移植到 `research/cve-2026-43499/attempt` |
+| 移植后的设备运行 | sigreturn 路线执行（`calls=1 sched_ok=1`），但 KernelSnitch 只找到 2 个 collision，KASLR/boot_id 泄漏失败；未知写原语 |
 | 任意写 / SELinux 关闭 / `cred` 替换 | **尚未完成** |
 | KernelSU late-load | **尚未开始**，等 root 阶段 |
 
@@ -113,6 +115,9 @@ references/                 不入库：外部 PoC/源码快照
   pselect/PI 写原语。
 - `p2p3p/GhostLock-for-OnePlus`、`AarifZ/ghostlock-oplus` — OnePlus
   设备偏移与启动流程参考。
+- `yijiacloud/GhostLock-OPPO-PCKM00` — 4.14.180 的完整移植；本仓库的
+  `research/cve-2026-43499/attempt/` 由它改写而来（符号、struct 偏移、
+  sigreturn 路线、MM size 均已按本机校正）。
 
 ## 注意事项
 
