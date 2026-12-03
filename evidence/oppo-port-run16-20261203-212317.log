@@ -1,0 +1,21 @@
+[21:23:18.479] [+] preload starting pid=12044
+
+[21:23:18.482] uid_before=2000 gid=2000 euid=2000
+
+[32m[+] [0mpreload starting pid=12044
+[32m[+] [0mstartup context pid=12044 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[21:23:18.489] [+] startup context pid=12044 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[32m[+] [0mstartup limits pid=12044 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[21:23:18.493] [+] startup limits pid=12044 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mbuild config pid=12044 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[21:23:18.498] [+] build config pid=12044 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[32m[+] [0mp0 profile pid=12044 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[21:23:18.503] [+] p0 profile pid=12044 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (4) mte disabled
+[21:23:21.021] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (4) mte disabled
+
+Segmentation fault 
