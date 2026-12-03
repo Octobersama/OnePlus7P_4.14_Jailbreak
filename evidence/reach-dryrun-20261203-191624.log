@@ -1,0 +1,17 @@
+-rwxr-xr-x 1 shell shell 2149480 2026-12-03 19:16 /data/local/tmp/ghostlock-reach
+[M] attempt 1/3
+[M] firing FUTEX_CMP_REQUEUE_PI
+[M] CMP_REQUEUE_PI ret=-1 errno=35 (Resource deadlock would occur) elapsed=59us
+[W] WAIT_REQUEUE_PI tid=25121 ret=-1 errno=110 (Connection timed out)
+[W] UNLOCK_PI(cycle) ret=0 errno=0
+[O] LOCK_PI(cycle) tid=25120 ret=0 errno=0
+=== CVE-2026-43499 reachability harness ===
+uid=2000 euid=2000 gid=2000
+kernel=Linux 4.14.190-perf+ aarch64
+selinux=1mode=dry-run probe=0 retries=3
+SYSCALL ret=-1 errno=35 elapsed_us=59
+EDEADLK=1
+PATH=rt_mutex_start_proxy_lock/remove_waiter
+PROBE_SKIPPED=1
+ATTEMPTS=1 EDEADLK_HITS=1
+RESULT=REACHABLE

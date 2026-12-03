@@ -1,0 +1,18 @@
+[M] attempt 1/1
+[M] firing FUTEX_CMP_REQUEUE_PI
+[M] CMP_REQUEUE_PI ret=-1 errno=35 (Resource deadlock would occur) elapsed=42us
+[W] WAIT_REQUEUE_PI tid=26051 ret=-1 errno=110 (Connection timed out)
+[M] PROBE sched_setscheduler(W) - may panic
+[W] UNLOCK_PI(cycle) ret=0 errno=0
+[O] LOCK_PI(cycle) tid=26050 ret=0 errno=0
+[M] PROBE ret=0 errno=35 (Resource deadlock would occur)
+=== CVE-2026-43499 reachability harness ===
+uid=2000 euid=2000 gid=2000
+kernel=Linux 4.14.190-perf+ aarch64
+selinux=1mode=probe probe=1 retries=1
+SYSCALL ret=-1 errno=35 elapsed_us=42
+EDEADLK=1
+PATH=rt_mutex_start_proxy_lock/remove_waiter
+PROBE_RET=0 PROBE_ERRNO=35
+ATTEMPTS=1 EDEADLK_HITS=1
+RESULT=REACHABLE

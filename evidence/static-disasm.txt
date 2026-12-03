@@ -1,0 +1,51 @@
+remove_waiter disassembly
+
+artifacts/bootdump/vmlinux.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffff8008141890 <remove_waiter>:
+ffffff80081418a4: f9400816     	ldr	x22, [x0, #0x10]
+ffffff80081418a8: f9401ec8     	ldr	x8, [x22, #0x38]
+ffffff80081418ac: eb00011f     	cmp	x8, x0
+ffffff80081418b0: 54000fc1     	b.ne	0xffffff8008141aa8 <remove_waiter+0x218>
+ffffff80081418b4: d5384114     	mrs	x20, SP_EL0
+ffffff80081418b8: 91239295     	add	x21, x20, #0x8e4
+ffffff80081418bc: aa0003f3     	mov	x19, x0
+ffffff80081418c0: f9400c18     	ldr	x24, [x0, #0x18]
+ffffff80081418c4: aa1503e0     	mov	x0, x21
+ffffff80081418c8: aa0103f7     	mov	x23, x1
+ffffff80081418cc: 944874e3     	bl	0xffffff800935ec58 <_raw_spin_lock>
+ffffff80081418d0: f94002e8     	ldr	x8, [x23]
+ffffff80081418d4: eb17011f     	cmp	x8, x23
+ffffff80081418d8: 540000a0     	b.eq	0xffffff80081418ec <remove_waiter+0x5c>
+ffffff80081418dc: 91002261     	add	x1, x19, #0x8
+ffffff80081418e0: aa1703e0     	mov	x0, x23
+ffffff80081418e4: 94483099     	bl	0xffffff800934db48 <rb_erase_cached>
+ffffff80081418e8: f90002f7     	str	x23, [x23]
+ffffff80081418ec: aa1503e0     	mov	x0, x21
+ffffff80081418f0: f9048a9f     	str	xzr, [x20, #0x910]
+ffffff80081418f4: 94487537     	bl	0xffffff800935edd0 <_raw_spin_unlock>
+ffffff80081418f8: eb1702df     	cmp	x22, x23
+
+sigreturn fpsimd copy
+
+artifacts/bootdump/vmlinux.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffff800808a1b0 <sys_rt_sigreturn>:
+ffffff800808b438: 92407f48     	and	x8, x26, #0xffffffff
+ffffff800808b43c: f108411f     	cmp	x8, #0x210
+ffffff800808b440: 54ff9e81     	b.ne	0xffffff800808a810 <sys_rt_sigreturn+0x660>
+ffffff800808b444: 91004368     	add	x8, x27, #0x10
+ffffff800808b448: 910103e0     	add	x0, sp, #0x40
+ffffff800808b44c: d378dd0a     	lsl	x10, x8, #8
+ffffff800808b450: 52804002     	mov	w2, #0x200      // =512
+ffffff800808b454: f9402269     	ldr	x9, [x19, #0x40]
+ffffff800808b458: 8a8a210a     	and	x10, x8, x10, asr #8
+ffffff800808b45c: ea29015f     	bics	xzr, x10, x9
+ffffff800808b460: 9a9f0101     	csel	x1, x8, xzr, eq
+ffffff800808b464: d503229f     	csdb
+ffffff800808b468: 944ad2a6     	bl	0xffffff800933ff00 <__arch_copy_from_user>
+ffffff800808b46c: 3941ba6b     	ldrb	w11, [x19, #0x6e]
