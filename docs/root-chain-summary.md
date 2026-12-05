@@ -115,7 +115,15 @@
 
 - 本机为非 GKI 4.14：KernelSU 的 LKM（late-load）仅适用于 GKI 2.0（5.10+），
   4.14 只能走**源码级集成 + 编译内核**（或寻找支持 4.14 的 KSU 分支）。
+- 已核实的内核配置（`/proc/config.gz`，6162 行，副本在
+  `docs/kernel/config-4.14.190.txt`）：
+  `CONFIG_MODULES=y`、`CONFIG_MODULE_SIG=y`、**`CONFIG_MODULE_SIG_FORCE=y`**
+  （未签名模块一律拒绝）、`CONFIG_MODVERSIONS=y`（模块需与内核完全一致的符号
+  CRC，实际要求原始构建树）、**`CONFIG_KPROBES` 未启用**、
+  `CONFIG_STATIC_USERMODEHELPER=y`、`CONFIG_KALLSYMS=y`、`CONFIG_DEBUG_INFO=y`。
+- 因此运行期内核模块路径同样不可行：既要绕过签名强制，又要精确复现
+  MODVERSIONS 的 CRC，且没有 KPROBES 可用的运行时挂钩。
 - 需要：匹配本机 4.14.190-perf+ 的内核源码/配置（OnePlusOSS 或等价树）、
-  交付路径（bootloader 锁定 → 无法直接刷 boot；需评估解锁或其它交付方式）。
-- 现有临时 root 只能作为**运行时**辅助（例如加载自编译模块需模块签名/版本魔法
-  匹配），不能替代 KSU 的持久化内核驱动。
+  交付路径（`ro.boot.flash.locked=1`、verifiedbootstate=green、verity enforcing
+  → 无法直接刷 boot；需评估解锁 bootloader 或其它交付方式）。
+- 现有临时 root 只能作为**运行时**辅助，不能替代 KSU 的持久化内核驱动。
