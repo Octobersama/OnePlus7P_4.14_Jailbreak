@@ -1,0 +1,121 @@
+# OnePlus 7 Pro（GM1910，4.14.190）临时 root：链路总结
+
+状态：2026-12-05 验证完成。设备：OnePlus 7 Pro GM1910，Android 11（GM1910_21_220617），
+内核 4.14.190-perf+（clang 10.0.7，2022-06-17），SELinux Enforcing，bootloader 锁定。
+利用：CVE-2026-43499（GhostLock，PI-futex proxy-lock rollback）。
+
+## 结论
+
+- 通过 CVE-2026-43499 链路获得**进程级临时 root**：`uid=0(root) gid=0(root)`，且
+  **SELinux 保持 Enforcing**（自 root 模式不做任何 SELinux 修改）。
+- 具备**任意内核 R/W**（利用窗口内），已用于改写目标进程 cred。
+- 无 `su`、无持久化：root 只存在于注入进程（或 `LSPRIV_TARGET_PID` 指定的进程），
+  进程退出/重启即消失；整机重启完全恢复。
+- 全程不写 boot_id、不永久改 SELinux；已知死路（见下）不再尝试。
+
+## 完整链路
+
+1. **触发**：PI-futex `FUTEX_CMP_REQUEUE_PI` + proxy-lock rollback，使
+   `rt_mutex_adjust_prio_chain` 链路走到 `rt_mutex_dequeue`/`rb_erase`。
+2. **覆盖载体**：`sys_rt_sigreturn` 的 vregs 拷贝（0x200 字节）同时承载
+   fake_lock（vregs+0x00）、fake top waiter W0（+0x40）、blocked waiter（+0x100）。
+   fake_lock 必须位于 W 的内核栈（用户态 fake lock 会触发 PAN）。
+3. **写原语**：`rb_erase` 中 `child->__rb_parent_color = pc` 把 `value` 写到
+   `target`（value 必须是可写内核地址；`value=0` 可写零）。用于把
+   `ashmem_misc.fops` 指向 holder 的栈表。
+4. **holder 线程**：`nfds=320`（≤320 才走 `core_sys_select` 栈路径，640 会
+   kvmalloc）。perf（REGS_INTR, exclude_user=1）采样 `get_fd_set` 的 x19 或
+   `do_select` 的 `sp+0x3b0`，≥3 票确定 `stack_fds`；阻塞在 `select(NULL)` 并
+   屏蔽全部信号，使栈上 fops 表稳定。表内容即 fd_set 位图。
+5. **fake fops 表**（本内核 file_operations 布局，iterate_shared backport）：
+   `read@0x10`、`write@0x18`、`unlocked_ioctl@0x48`、`compat_ioctl@0x50`、
+   `mmap@0x58`、`open@0x60`、`release@0x70`。`misc_open` 在 0x60 调 open，且在
+   调用前把 `file->private_data` 设为 miscdevice；`ashmem_open` 才把
+   private_data 换成 ashmem_area。
+6. **任意写**：`configfs_write_bin_file`。name blob（ASHMEM_SET_NAME）填
+   `bin_buffer@0x48`/`bin_buffer_size@0x50`，`needs_read_fill@0x40=0`；无 dentry
+   依赖。
+7. **任意读**：`configfs_read_file`（非 bin）。`needs_read_fill==0` 时直接
+   `simple_read_from_buffer(buf,count,ppos,page@0x10,count@0x00)`；`page` 由
+   name blob 设置（blob 偏移 0x10-11），`count` 是固定前缀 "dev/ashm" 天然巨大。
+   **bin 变体在 misc 文件上必崩**：vendor 代码在锁前无条件解引用
+   `dentry->d_fsdata` → `[+0x58]`。
+8. **换 fops 与窗口**：route 写 `ashmem_misc.fops = holder 栈表`；`try_cfi_stage`
+   用"读 ashmem_misc.fops 应等于 holder 表地址"作为无副作用探针，接受第一个
+   干净 area 的 fd 后**立刻**写回真实 `ashmem_fops` 并读回校验（写+读+还原一步
+   完成），全局窗口缩到毫秒级。表内补齐 `ashmem_mmap/ashmem_release/
+   ashmem_compat_ioctl`，窗口期系统进程 open/mmap ashmem 也正常。
+9. **root**：`init_task.tasks` 遍历找到目标 tgid（默认自身，
+   `LSPRIV_TARGET_PID` 可指定其它进程），取 `task->cred`，写 0 到 cred+4 起
+   32 字节（uid..fsgid），并把 permitted/effective/bset 三个 cap 槽填满，读回
+   uid/euid 校验。`LSPRIV_PERMISSIVE=1` 时把 selinux enforcing 置 0（仅应用级
+   测试用，重启恢复）。
+
+## 关键偏移/常数（相对 KIMAGE_TEXT_BASE，kaslr 用 slide 泄漏）
+
+| 名称 | 值 |
+|---|---|
+| `ASHMEM_MISC_FOPS_OFF` | `0x25110a8`（ashmem_misc+0x10） |
+| `ASHMEM_FOPS_OFF` | `0x17fa350`（真实 fops 结构体） |
+| `INIT_TASK_OFF` / `INIT_CRED_OFF` | `0x239d080` / `0x23ae920` |
+| `TASK_TASKS_OFF` / `TASK_PID_OFF` | `0x558` / `0x670` |
+| `TASK_CRED_OFF` / `TASK_COMM_OFF` | `0x820` / `0x828` |
+| `CRED_UID_OFF` / `CRED_EUID_OFF` | `4` / `20` |
+| `CRED_CAPS_OFF` | `40`（inheritable；permitted 48、effective 56、bset 64） |
+| `SELINUX_STATE_OFF` | `0x25fab20`（enforcing 在 +1） |
+
+## 已验证结果（证据）
+
+- 自 root：`uid=0(root) gid=0(root)`；SELinux 全程 Enforcing；root 子进程
+  `sh -c id` 输出 root。
+- 应用级：MT 管理器（`bin.mt.plus`）进程 `ps` 显示 `USER root`、
+  `/proc/<pid>/status` 为 `Uid: 0 0 0 0`（permissive 测试模式）。
+- 后遗症修复前后对比：修复前 `logcat -b crash` 出现多条
+  `CursorWindowAllocationException ... error -19`；修复后 0 条 FATAL、
+  boot_id 不变、`/dev/ashmem<boot_id>` open+SET_SIZE+mmap 正常、Settings 可启动。
+- 耗时：完整一次约 35–45s（holder 校准占大头；task 遍历约 2s）。
+- 证据：`evidence/root-20261205/`（92 份运行日志）、`evidence/ramoops-mt1.txt`
+  （mutex fast-path 事故签名 `__mutex_lock+0xa8 @ 0x0101010101b0`）。
+
+## 已证伪的死路
+
+- `configfs_read_bin_file` 在 misc 文件上必崩（dentry/frag 链）。
+- 用户态 fake lock（PAN：EL1 读用户页 FSC=15）。
+- `security_hook_heads` 在 `__ro_after_init`，写原语会写 RO（fault）。
+- `call_usermodehelper`：本内核 `CONFIG_STATIC_USERMODEHELPER` 把 helper 路径
+  固定为空串（`call_usermodehelper_setup` 忽略调用者 path），因此
+  `modprobe_path`/`core_pattern` 永远不执行；`modules_disabled=0` 也无济于事。
+  （libcutils 含 boot_id 字符串，旧 oracle 写坏 boot_id 会导致 ashmem 全挂——
+  已彻底移除该写法。）
+- 读路径加速的 fast path 只安全的前提：仅一个线程使用该 fd；configfs mutex 的
+  owner/wait_lock 必须清零（否则 `__mutex_lock` 在 0x0101… 上 fault）。
+
+## 工具与用法
+
+- `run-root.sh`（bash）/ `run-root.bat`（cmd，Windows）：
+  - `-s <serial>` 指定设备；`-k` 保留设备 payload；
+  - `-r <package>`：启动应用并把其进程 cred 改为 root（自动 `pm enable` +
+    `resolve-activity` + `am start`），同时 `LSPRIV_PERMISSIVE=1`；
+  - 结束时清理 `/data/local/tmp` 下的 payload 与 `log_*.txt`。
+- 环境变量：`LSPRIV_TARGET_PID`、`LSPRIV_PERMISSIVE`；
+  `LSPRIV_WTEST_BOOTID` 仅为手工诊断（不要使用，会破坏 boot_id）。
+- 构建：`make -C research/cve-2026-43499/attempt/exploit NDK=<ndk>`。
+- 日志：`/data/local/tmp/log_*.txt`（关键行：`cred ... ok=1`、`uid=0(root)`）。
+
+## 局限与风险
+
+- 临时 root，无 su、无持久化；重启即恢复。
+- 换 fops 的毫秒窗口内，系统 ashmem 打开会走 holder 表（表已补齐 ashmem 语义，
+  但 read/write 槽仍是 configfs 原语）。
+- `-r` 模式会临时 permissive；测完请重启。
+- 本设备 `ro.boot.flash.locked=1`、verifiedbootstate=green、verity enforcing；
+  `/proc/config.gz` 可读（36731 字节），可用于确认内核配置。
+
+## 下一步（KernelSU，待展开）
+
+- 本机为非 GKI 4.14：KernelSU 的 LKM（late-load）仅适用于 GKI 2.0（5.10+），
+  4.14 只能走**源码级集成 + 编译内核**（或寻找支持 4.14 的 KSU 分支）。
+- 需要：匹配本机 4.14.190-perf+ 的内核源码/配置（OnePlusOSS 或等价树）、
+  交付路径（bootloader 锁定 → 无法直接刷 boot；需评估解锁或其它交付方式）。
+- 现有临时 root 只能作为**运行时**辅助（例如加载自编译模块需模块签名/版本魔法
+  匹配），不能替代 KSU 的持久化内核驱动。
