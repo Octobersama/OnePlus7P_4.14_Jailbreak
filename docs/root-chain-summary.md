@@ -139,30 +139,37 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
   删掉后模块页消失，重建目录即恢复。
 - **Zygisk（通用会话内激活，已实测）**：`scripts/device/magisk-zygisk.sh`
   只做"启动期本应发生的事"，**不碰 Magisk 的 Zygisk 开关，也不安装/卸载
-  模块**：
+  模块**。无参数运行 `run-root` 时会执行，但先检测：
+  - 内置 Zygisk 已开（`magisk --sqlite "SELECT value FROM settings WHERE key='zygisk';"` = 1），或
+  - 有启用中的 Zygisk 相关模块（模块目录含 `zygisk/`，或 id 为 `zygisksu` 的 provider）。
+
+  两者都不满足则跳过，不做 zygote 重启（`-z` 跳过检测强制执行）。步骤：
   1) 对 `/data/adb/modules/*/sepolicy.rule` 逐条
      `magiskpolicy --live --apply`（zygote 的 `execmem` 等，Enforcing 下必需）；
-  2) 重启 magiskd（boot stage 每个 daemon 生命周期只跑一次，否则会被跳过）；
-  3) 发 `--post-fs-data` / `--service`：执行各模块脚本——Zygisk Next 的
-     `post-fs-data.sh` 拉起 `zn-daemon`；内置 Zygisk 则挂载 loader；
-  4) 发 `--zygote-restart`：内置 Zygisk 在此设置 native bridge prop；
-  5) 只重启 zygote（`kill -9 zygote`，init 拉起；app 重启，daemon 存活）。
+  2) 清理旧 `zn-*` 进程并重启 magiskd（boot stage 每个 daemon 生命周期只跑一次）；
+  3) 发 `--post-fs-data` 执行各模块脚本——Zygisk Next 拉起 `zn-daemon`；
+     内置 Zygisk 则挂载 loader；
+  4) 发 `--zygote-restart`（内置 Zygisk 在此设置 native bridge prop），
+     再 `kill -9 zygote`（app 重启，daemon 存活）；
+  5) 等新的 system_server 起来（pid 变化）后再发 `--service`，让 LSPosed 的
+     `lspd` 对着新 system_server 启动。
 - **通用性**：provider 的差异完全由模块自己的脚本/内置注入处理，脚本只走
   标准 Magisk boot stage。内置 Zygisk 需用户先在 App 打开开关（脚本不改）；
   Zygisk Next 需模块已安装启用（脚本不动模块）。
-  实测 `run-root -m -z` 后：`zn-daemon`、`zn-nsdaemon-zygote`、
-  `zn-zygisk-companion{32,64} zygisk_lsposed` 出现，Enforcing 保持。
+  实测 2026-12-06 冷启动无参数 `run-root -s <serial>`：
+  `zygisk: builtin=0 modules=1 lsp=1 force_z=0 force_lsp=0`，
+  `zn-daemon`、`lspd` 出现，Enforcing 保持。
   注意：App 主页的 "Zygisk" 指示读的是**内置** Zygisk 的环境变量，
   Zygisk Next 正常工作时它仍显示"禁用"。
-- **LSPosed**：`lspd` 通过 socket 把 manager 的 binder 送进 system_server；
-  若新的 system_server 是在 zygisk 注入落地前 fork 的，bridge 收不到
-  （`/data/adb/lspd/log` 里出现 `no response from bridge`），manager 就显示
-  "未安装"。脚本在第一次 zygote 重启 + `--service`（启动 lspd）后检查最新
-  lspd verbose 日志里是否有 `sent service to bridge`；没有就再踢一次
-  zygote，`lspd` 会 `starting new bridge` 并在新的 system_server 注册。
-  实测冷启动 `run-root -m -z` 后 manager 显示"已激活 2.2.2 (7954)"。
+- **LSPosed**：仅在检测到启用中的 `*lsposed*` 模块时做修复（`-lsp` 跳过检测）。
+  `lspd` 通过 socket 把 manager 的 binder 送进 system_server；若新的
+  system_server 是在 zygisk 注入落地前 fork 的，bridge 收不到
+  （`/data/adb/lspd/log` 里 `no response from bridge`），manager 显示"未安装"。
+  脚本在 `--service` 后检查最新 lspd verbose 日志是否含
+  `sent service to bridge`；没有就再踢一次 zygote，`lspd` 会
+  `starting new bridge` 并在新 system_server 注册。
+  实测无参数冷启动后 manager 显示"已激活 2.2.2 (7954)"，Dex 优化器已挂载。
   zygote 重启会重新锁屏（Keyguard），看 UI 需解锁。
-  脚本内会在重放 stage 前清理旧的 `zn-*` 进程，避免多代 daemon 并存。
 - 持久性：上述 prop/daemon 都是运行期状态，软重启/重启后消失；要跨软重启
   只能走 boot-patched Magisk（需解锁 BL）或 KSU 内核模块。
 - 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；

@@ -502,3 +502,16 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
 - 冷启动验证：`run-root -m -z` 后 manager 显示"已激活 2.2.2 (7954)"，
   Dex 优化器"支持（已挂载）"，Enforcing 保持。
 - 说明：zygote 重启会让所有 app 重启（看起来像软重启），并重新锁屏。
+
+## 2026-12-06（默认行为改为 root + Magisk + Zygisk；按需检测）
+
+- `run-root` 无参数 = root + Magisk + Zygisk（自动检测）；`-m` 仅 Magisk，
+  `-z` 强制 Zygisk，`-lsp` 强制 LSPosed 修复，`-n` 只跑利用。
+- `magisk-zygisk.sh` 先检测：内置 Zygisk 已开（`settings.zygisk=1`）或有
+  启用中的 Zygisk 模块（模块含 `zygisk/` 或 id=`zygisksu`）才做 zygote 重启；
+  LSPosed 步骤仅在检测到启用中的 `*lsposed*` 模块时执行，`-z`/`-lsp`
+  跳过检测直接执行。
+- 冷启动无参数实测（`evidence/run-root-default-20261206-003821.log`）：
+  检测输出 `builtin=0 modules=1 lsp=1`；完成后 Enforcing、magiskd、
+  zn-daemon、lspd 均在，LSPosed manager 显示"已激活 2.2.2 (7954)"。
+- README 更新默认用法与状态表，鸣谢追加 LINUX.DO 社区。

@@ -32,11 +32,13 @@ ABI:    arm64-v8a
 | CVE-2026-43499 链路 | **可用**：sigreturn 栈覆盖 + configfs 读写原语 + `cred` 改写，`uid=0(root)`，SELinux 保持 `Enforcing` |
 | 任意内核 R/W | **可用**（毫秒级窗口；写后立即还原并校验） |
 | 应用级 root | **可用**：`run-root -r <package>` 给指定应用进程 root（测试期 `permissive`） |
-| Magisk 会话级 root | **可用**：`run-root -m` 激活完整环境（`Enforcing`、app 已安装、su、模块页、授权正常）；内置 Zygisk 与 Zygisk Next 会话内可启用 |
+| Magisk 会话级 root | **可用**：`run-root`（无参数）默认 root + Magisk + Zygisk；`-m` 仅 Magisk。`Enforcing`、app 已安装、su、模块页、授权正常 |
+| Zygisk（会话内） | **可用**：自动检测“内置 Zygisk 已开”或“已装 Zygisk 相关模块”才做 zygote 重启；`-z` 跳过检测强制执行 |
+| LSPosed（会话内） | **可用**：检测到 LSPosed 才做 bridge 修复；`-lsp` 强制。manager 显示“已激活 2.2.2 (7954)” |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
 | KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
 | 生命周期 | 会话级（**预期设计**）：重启清除，不留持久痕迹 |
-| Enforcing 目标 | root 完成后保持 `Enforcing`：自 root 模式已满足；`-r`/`-m` 仍为会话 permissive（差距与实验见 root-chain-summary） |
+| Enforcing 目标 | root 完成后保持 `Enforcing`：默认/-m/-z/-lsp 均满足；仅 `-r` 应用模式为会话 permissive |
 
 完整链路、偏移表、验证证据与死路清单见 [docs/root-chain-summary.md](docs/root-chain-summary.md)；
 实验过程记录见 [research/STATUS.md](research/STATUS.md)。
@@ -47,19 +49,15 @@ ABI:    arm64-v8a
 # 1. 构建设备端 payload（NDK 28）
 make -C research/cve-2026-43499/attempt/exploit NDK=<ndk-path>
 
-# 2. 普通临时 root（进程级）
+# 2. 会话级 root（默认：root + Magisk + Zygisk，自动检测；完成后 Enforcing）
+tooling/fetch-magisk.sh v31.1 artifacts/magisk   # 首次：取 Magisk 二进制
 run-root.bat -s <serial>            # Windows
 ./run-root.sh -s <serial>           # bash
+#    只启 Magisk：-m；强制 Zygisk：-z；强制 LSPosed 修复：-lsp；只跑利用：-n
+#    之后：/debug_ramdisk/magisk su -c 'id'
 
 # 3. 给指定应用进程 root（会临时 permissive）
 run-root.bat -s <serial> -r bin.mt.plus
-
-# 4. 会话级 root：启动 Magisk 守护（完成后 Enforcing；重启清除）
-tooling/fetch-magisk.sh v31.1 artifacts/magisk   # 首次：取 Magisk 二进制
-run-root.bat -s <serial> -m
-#   再激活 Zygisk（通用；内置或 Zygisk Next 由模块/标准 boot stage 处理）
-run-root.bat -s <serial> -m -z
-#   之后：/debug_ramdisk/magisk su -c 'id'
 ```
 
 成功时输出包含：
@@ -121,6 +119,8 @@ references/                  不入库：外部 PoC/源码快照
   **[lukasmaar/kernelsnitch](https://github.com/lukasmaar/kernelsnitch)** — KASLR/heap 泄漏侧信道
 - **[0xkol/badspin](https://github.com/0xkol/badspin)**、**[Binary-Gecko/perf_PoC](https://github.com/Binary-Gecko/perf_PoC)**、
   **[hiratazx/CVE-2020-0041](https://github.com/hiratazx/CVE-2020-0041)** — 早期路线探索参考
+
+感谢 [LINUX.DO](https://linux.do) 社区
 
 ## License
 
