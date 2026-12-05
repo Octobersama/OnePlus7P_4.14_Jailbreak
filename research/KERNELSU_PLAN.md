@@ -30,13 +30,47 @@
 启动:   bootloader locked, verifiedbootstate=green, verity enforcing
 ```
 
-- **LKM 不可行**：非 GKI 且 `MODULE_SIG_FORCE=y`（未签名模块一律拒绝）；
+- **官方 LKM 不可行**：非 GKI 且 `MODULE_SIG_FORCE=y`（未签名模块一律拒绝）；
   即便绕过签名，`MODVERSIONS=y` 要求与原始构建完全一致的符号 CRC，实际需要
   原始构建树；且本机**没有 KPROBES**，kprobe 型 hook 也不可用。
-- **运行期二进制 patch 不可行**：KSU 驱动含 syscall hook、SELinux 集成、
-  proc/ioctl 协议，二进制级“注入”等于重写整个驱动；且无法持久化。
+  （该判断针对“官方 LKM + 不修改内核 + 要持久化”；临时自研 LKM 的重新评估
+  见下节，暂不研究。）
+- **运行期二进制注入完整 KSU 不可行**：KSU 驱动含 syscall hook、SELinux
+  集成、proc/ioctl 协议，二进制级“注入”等于重写整个驱动（自研 LKM 另见
+  下节）；且不符合持久化目标。
 - **持久化只能走 boot 镜像**：KSU 必须是内核内建（`CONFIG_KSU=y`），
   这要求重新编译内核并替换 `boot` 分区。
+
+### 重新评估：临时会话下的 LKM 可行性（分析结论，暂不研究）
+
+上面的“LKM 不可行”针对的是**官方 LKM + 不修改内核 + 要求持久化**的组合。
+在“临时 root、允许运行时 patch 内核、自研模块”的约束下，结论应弱化为
+**理论可行，但工程量大、稳定性风险高**：
+
+1. **签名门可绕**：`CONFIG_MODULE_SIG_FORCE=y` 下 `module_sig_check()` 对
+   未签名模块返回 `-EKEYREJECTED`；但 `sig_enforce` 是普通内核布尔，
+   `module_sig_check()` 是普通 text，现有利用链的任意内核读写可以清标志或
+   patch 判定。
+2. **版本门可绕或可复现**：v4.14.190 的 `kernel/module.c` 里
+   `finit_module()` 接受 `MODULE_INIT_IGNORE_MODVERSIONS/IGNORE_VERMAGIC`，
+   但 `check_version()` 在模块无 `__versions` 时调用 `try_to_force_load()`，
+   后者在 `#ifndef CONFIG_MODULE_FORCE_LOAD` 时返回 `-ENOEXEC`
+   （本机 `CONFIG_MODULE_FORCE_LOAD` 未开，见配置第 331 行），所以 flags
+   单独绕不过 CRC；但 `try_to_force_load()` 本身是普通代码，patch 成
+   `return 0` 即可打开 force-load 语义。另一条路是用官方源码
+   （`oneplus/SM8150_R_10.0`）+ 设备 config 复现出厂构建的 CRC，能否逐字节
+   一致需实测（vendor 私有补丁/工具链差异可能改变 CRC）。
+3. **hook 不依赖 kprobe**：没有 `CONFIG_KPROBES` 只排除了 kprobe 型 hook。
+   自研 LKM 可在加载后用 `kallsyms`（`CONFIG_KALLSYMS_ALL=y`）定位目标，
+   直接 patch text / 函数指针 / syscall 表，实现 KSU-Next legacy 五处
+   manual hook 的等价逻辑。成本是稳定性（text 修改竞态、struct 布局假设）
+   与 KSU 用户态协议适配，不是可行性。
+4. **持久化门槛不适用**：临时场景下“驱动 + 守护进程 + 管理器”随重启消失，
+   符合预期。
+
+注意：以上均为**分析结论（[INFERENCE]）**，未做真实 insmod / KSU 驱动实验。
+即便走通，收益也只是“会话内有一套 KSU 生态”；本机现有 Magisk + Zygisk
+已覆盖会话级 root 需求。**暂不研究。**
 
 ### 源码与构建物
 
@@ -54,7 +88,7 @@
 | 路径 | 可行性 | 前置 | 主要风险 |
 |---|---|---|---|
 | **A. 解锁 + 源码集成 + 刷 boot** | **可行（唯一持久化方案）** | OEM 解锁开关、fastboot、源码树、clang 10 | 数据清空、orange state、Widevine L1→L3、后续 OTA 需手刷 |
-| B. 运行期 LKM | 不可行 | GKI 5.10+、可加载模块 | — |
+| B. 运行期 LKM（官方设计） | 不可行 | GKI 5.10+、可加载模块 | 临时自研 LKM 另见上节，暂不研究 |
 | C. 运行期二进制 patch 注入 KSU | 不可行（工程量/无持久化） | 完整 KSU 协议二进制化 | 系统稳定性 |
 | D. 不解锁：用户态 su 守护（非 KSU） | 可行（会话级） | 现有临时 root | 重启失效、SELinux 域问题、应用兼容性有限 |
 
