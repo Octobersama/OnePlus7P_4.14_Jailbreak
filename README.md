@@ -1,8 +1,11 @@
 # OnePlus 7 Pro 4.14 临时 Root 研究
 
 面向 OnePlus 7 Pro（`GM1910` / `guacamole`，Android 11，Linux `4.14.190`）
-的临时 root 与 KernelSU 加载研究仓库。当前优先验证 **CVE-2026-43499
-（GhostLock）**，先证明内核原语，再考虑提权与 KernelSU。
+的临时 root 与 KernelSU 加载研究仓库。
+
+当前成果：**CVE-2026-43499（GhostLock）链路已打通**，可在 SELinux `Enforcing`
+下取得进程级 `uid=0(root)`，并具备毫秒级的任意内核读写窗口；KernelSU 接入是
+下一阶段工作。
 
 > 研究代码会触发内核 UAF/竞态。把重启当作唯一收尾手段；不要在没有备份的
 > 设备上运行，不要刷写任何校验分区。
@@ -13,118 +16,113 @@
 设备:   OnePlus 7 Pro, GM1910 ("guacamole")
 系统:   OxygenOS 11 / RKQ1.201022.002 / 2206171030
         构建标识 OnePlus7ProOxygen_21.P.45_GLO_0450_2206171138
-内核:   4.14.190-perf+ #1 SMP PREEMPT aarch64
+内核:   4.14.190-perf+ #1 SMP PREEMPT aarch64 (clang 10.0.7, 2022-06-17)
 SPL:    2022-06-01
 SELinux: Enforcing
 ABI:    arm64-v8a
 状态:   bootloader locked, verified boot green, 无 root manager
 ```
 
-官方内核源码：<https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150>，
-匹配分支 `oneplus/SM8150_R_10.0`（Makefile 为 4.14.190）。
+官方内核源码：<https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150>。
 
-## 当前状态（2026-12-03）
+## 当前状态（2026-12-05）
 
 | 项目 | 结果 |
 |---|---|
-| CVE-2026-43499 在 4.14.190 源码中是否存在 | **是**。`remove_waiter()` 仍操作 `current->pi_blocked_on`，而 proxy-lock rollback 中 `waiter->task != current` |
-| `FUTEX_CMP_REQUEUE_PI` 到达 rollback 路径 | **是**。非特权 `shell` 进程稳定得到 `EDEADLK`，耗时约 60µs |
-| 单次 `FUTEX_LOCK_PI` 后的 UAF 探针 | 返回 0，未 panic；说明“能到 rollback”不等于“已拿到可用写原语” |
-| 匹配 `boot.img` 静态核对 | **完成**。提取的 `Image` banner 与设备逐字一致；`remove_waiter` 的 `mrs sp_el0` / `str xzr,[x20,#0x910]` 证明写的是 `current` |
-| pselect 栈覆盖 | **不可用**。`stack_fds` 在 `E-0x210`，waiter 在 `E-0x190`，task 在 word 22；公共 pselect 路线不适用 |
-| sigreturn 栈覆盖 | **静态可用**。`vregs` 在 `E-0x290`，`SIGRETURN_WAITER_OFF=0x100`；task/lock 在 0x130/0x138，完整 waiter 落在 0x200 copy 内 |
-| 4.14 公共实现 | 已参考 `yijiacloud/GhostLock-OPPO-PCKM00`（4.14.180），并移植到 `research/cve-2026-43499/attempt` |
-| 移植后的设备运行 | sigreturn 路线执行（`calls=1 sched_ok=1`），但 KernelSnitch 只找到 2 个 collision，KASLR/boot_id 泄漏失败；未知写原语 |
-| 任意写 / SELinux 关闭 / `cred` 替换 | **尚未完成** |
-| KernelSU late-load | **尚未开始**，等 root 阶段 |
+| CVE-2026-43499 链路 | **可用**：sigreturn 栈覆盖 + configfs 读写原语 + `cred` 改写，`uid=0(root)`，SELinux 保持 `Enforcing` |
+| 任意内核 R/W | **可用**（毫秒级窗口；写后立即还原并校验） |
+| 应用级 root | **可用**：`run-root -r <package>` 给指定应用进程 root（测试期 `permissive`） |
+| 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
+| KernelSU | **未开始**：本机为非 GKI 4.14（`MODULE_SIG_FORCE=y`、`MODVERSIONS=y`、无 `KPROBES`），LKM 路径不可行，需源码级集成 + 刷机决策 |
+| 持久化 | 无：root 只存在于注入进程，重启即恢复 |
 
-已保存的原始证据：
-
-```text
-evidence/reach-dryrun-20261203-191624.log
-evidence/reach-probe-20261203-191654.log
-```
+完整链路、偏移表、验证证据与死路清单见 [docs/root-chain-summary.md](docs/root-chain-summary.md)；
+实验过程记录见 [research/STATUS.md](research/STATUS.md)。
 
 ## 快速开始
 
 ```sh
-# 1. 构建设备端验证器（NDK 28）
-cd research/cve-2026-43499
-./build-reach.sh
+# 1. 构建设备端 payload（NDK 28）
+make -C research/cve-2026-43499/attempt/exploit NDK=<ndk-path>
 
-# 2. 推到设备并运行安全模式
-adb -s 82c9e320 push build/ghostlock-reach /data/local/tmp/ghostlock-reach
-adb -s 82c9e320 shell 'chmod 755 /data/local/tmp/ghostlock-reach'
-adb -s 82c9e320 shell '/data/local/tmp/ghostlock-reach --dry-run --retries 3'
+# 2. 普通临时 root（进程级）
+run-root.bat -s <serial>            # Windows
+./run-root.sh -s <serial>           # bash
 
-# 3. 可选：单次 UAF 探针，可能 panic
-adb -s 82c9e320 shell '/data/local/tmp/ghostlock-reach --probe'
+# 3. 给指定应用进程 root（会临时 permissive）
+run-root.bat -s <serial> -r bin.mt.plus
 ```
 
-成功的安全模式输出包含：
+成功时输出包含：
 
 ```text
-SYSCALL ret=-1 errno=35
-EDEADLK=1
-PATH=rt_mutex_start_proxy_lock/remove_waiter
-RESULT=REACHABLE
+uid=0(root) gid=0(root) ...
 ```
 
 ## 目录结构
 
 ```text
-AGENTS.md                   研究约束、目标、当前阻塞
-README.md                   本文件
-research/cve-2026-43499/    GhostLock 源码分析、reach.c、构建与笔记
-  reach.c                   非提权可达性/UAF 探针
-  build-reach.sh            NDK 构建
-profiles/oneplus7p/         符号与结构体偏移（待从匹配镜像生成）
-tooling/                    OTA/boot/kallsyms/结构体提取工具
-scripts/device/             设备端脚本
-docs/                       研究记录与移植清单
-evidence/                   结论引用的原始日志
-artifacts/                  不入库：OTA、boot/vmlinux、构建产物
-references/                 不入库：外部 PoC/源码快照
+AGENTS.md                    研究约束与目标
+README.md                    本文件
+docs/                        结论与移植记录（root-chain-summary.md 为总报告）
+  kernel/config-4.14.190.txt 设备内核配置（/proc/config.gz）
+research/cve-2026-43499/     GhostLock 源码分析、可达性探针与完整利用
+  attempt/exploit/           最终利用（sigreturn/holder/fops/cred）
+research/STATUS.md           实验时间线
+profiles/                    设备符号与结构体偏移
+tooling/                     OTA/boot/kallsyms/结构体提取工具
+scripts/device/              设备端脚本
+evidence/                    结论引用的原始日志
+artifacts/                   不入库：OTA、boot/vmlinux、构建产物
+references/                  不入库：外部 PoC/源码快照
 ```
 
 ## 关键结论
 
-1. **源码层面确认漏洞存在。** 一加官方 4.14.190 源码的
-   `rt_mutex_start_proxy_lock()` 在 `__rt_mutex_start_proxy_lock()` 失败时调用
-   `remove_waiter()`；后者对 `current` 加锁、清 `current->pi_blocked_on`，
-   而不是 `waiter->task`。这正是 CVE-2026-43499 的缺陷形态。
-2. **设备上能到达该路径。** `FUTEX_CMP_REQUEUE_PI` 返回 `EDEADLK`，说明
-   `futex_requeue()` 进入了 proxy-lock 死锁检测并执行 rollback。
-3. **公共 pselect 路线不适用。** 4.14 的 `sys_futex`(0x70) + `do_futex`(0x1f0)
-   把 waiter 放在 `E-0x190`；`sys_pselect6`(0xa0) + `core_sys_select`(0x1c0)
-   的 `stack_fds` 在 `E-0x210`，用户可控区到 `E-0x198` 就结束。task 字段在
-   word 22，覆盖不到。
-4. **sigreturn 是可行入口。** `sys_rt_sigreturn` 的局部 `fpsimd_state.vregs`
-   在 `E-0x290`，512 字节；waiter 偏移 `0x100`，task/lock 在 `0x130/0x138`，
-   完整 0x50 字节结构落在 copy 内。匹配 OTA 已下载并校验：
-   `OnePlus7ProOxygen_21.P.45_OTA_0450_all_2206171138_fa345ce5f997412d.zip`
-   （2,595,808,702 字节，SHA-256 `2987a4b5...`），`boot.img` 已提取。
+1. **写原语**：`rb_erase` 的 `child->__rb_parent_color = pc` 可把 `value`
+   写到 `target`；载体用 `sys_rt_sigreturn` 的 vregs（0x200 字节）覆盖内核栈上
+   的 fake_lock / top waiter / blocked waiter。
+2. **栈表驻留**：holder 线程 `nfds=320` 走 `core_sys_select` 栈路径，perf 采样
+   定位 `stack_fds`，阻塞 `select(NULL)` 使 fake fops 表稳定。
+3. **读写原语**：`configfs_write_bin_file`（任意写）与 `configfs_read_file`
+   （任意读，`needs_read_fill=0` + 受控 `page`）；`configfs_read_bin_file` 在
+   misc 文件上必崩，不可用。
+4. **root**：`init_task.tasks` 遍历到目标 tgid，改写 `cred` 的 uid/gid 与
+   cap 集；不碰 SELinux（自 root 模式）与 boot_id。
+5. **系统级副作用**：换 fops 的全局窗口缩到毫秒级，并补齐 ashmem 语义；
+   boot_id 不写（libcutils 用它推导 ashmem 设备名）。
 
-## 外部参考
+## 鸣谢
 
-已 clone 到 `references/`（不入库）：
+本研究建立在这些公开工作之上（`references/` 下的快照不入库，各自遵循其原始许可）：
 
-- `JoinChang/ghostlock-oneplus` — 6.12/6.6/6.1/5.10 的 GhostLock 工程，
-  包含 compact waiter 支持和 KernelSU/UMH 路径；4.14 需要另做 offset 表。
-- `x-spy/CVE-2026-43499-popsicle` — 6.12 的完整 LPE 实现，用于对照
-  pselect/PI 写原语。
-- `p2p3p/GhostLock-for-OnePlus`、`AarifZ/ghostlock-oplus` — OnePlus
-  设备偏移与启动流程参考。
-- `YuKongA/ghostlock-app#324` — 4.19 vendor KernelSnitch `mm_struct` 泄漏失败
-  的现场报告；本机 4.14.190 遇到同类 KASLR 阻塞。
-- `yijiacloud/GhostLock-OPPO-PCKM00` — 4.14.180 的完整移植；本仓库的
-  `research/cve-2026-43499/attempt/` 由它改写而来（符号、struct 偏移、
-  sigreturn 路线、MM size 均已按本机校正）。
+- **[LSPrivilege](https://github.com/LSPrivilege/LSPrivilege)** — 本仓库服务的模块化临时 root 父工程
+- **[KernelSU](https://github.com/tiann/KernelSU)** — 下一阶段要接入的 root 管理器
+- **[OnePlusOSS/android_kernel_oneplus_sm8150](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150)** — 官方 4.14 内核源码
+- **[yijiacloud/GhostLock-OPPO-PCKM00](https://github.com/yijiacloud/GhostLock-OPPO-PCKM00)** — 4.14.180 完整移植，本仓库 `attempt/` 的基础
+- **[JoinChang/ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus)** — GhostLock 工程与 compact waiter 参考
+- **[p2p3p/GhostLock-for-OnePlus](https://github.com/p2p3p/GhostLock-for-OnePlus)**、
+  **[AarifZ/ghostlock-oplus](https://github.com/AarifZ/ghostlock-oplus)** — OnePlus 设备偏移与启动流程参考
+- **[EV-Toolkit/GhostLock](https://github.com/EV-Toolkit/GhostLock)** — GhostLock 工具链参考
+- **[x-spy/CVE-2026-43499-popsicle](https://github.com/x-spy/CVE-2026-43499-popsicle)** — 完整 LPE 实现对照
+- **[NebuSec/CyberMeowfia](https://github.com/NebuSec/CyberMeowfia)**（IonStack/CVE-2026-43499）— 公开利用与 KernelSnitch 副本参考
+- **[BuSung-dev/Root-My-Galaxy-Payloads](https://github.com/BuSung-dev/Root-My-Galaxy-Payloads)** — payload 组织方式参考
+- **[jingmatrix/pixel-ksu-root](https://github.com/jingmatrix/pixel-ksu-root)** — KernelSU 落地参考
+- **[isec-tugraz/KernelSnitch](https://github.com/isec-tugraz/KernelSnitch)**、
+  **[lukasmaar/kernelsnitch](https://github.com/lukasmaar/kernelsnitch)** — KASLR/heap 泄漏侧信道
+- **[0xkol/badspin](https://github.com/0xkol/badspin)**、**[Binary-Gecko/perf_PoC](https://github.com/Binary-Gecko/perf_PoC)**、
+  **[hiratazx/CVE-2020-0041](https://github.com/hiratazx/CVE-2020-0041)** — 早期路线探索参考
+
+## License
+
+本仓库中的自有代码与文档采用 [Apache License 2.0](LICENSE)。
+`references/`、`research/kernelsrc/` 等第三方内容不入库、不再分发，其原始许可
+（如 GPL-2.0）继续适用。
 
 ## 注意事项
 
 - 只写 `/data/local/tmp`；研究结束后删除推送文件并重启。
-- 出现 panic 后先确认设备恢复：`sys.boot_completed=1`、`Enforcing`、Launcher
-  正常，再分析下一次假设。
-- 不要把“`EDEADLK` 可达”写成“提权成功”；证据分级见 `research/` 下的笔记。
+- 出现 panic 后先确认设备恢复（`sys.boot_completed=1`、`Enforcing`、Launcher
+  正常），再分析下一次假设。
+- 不要把“可达”写成“提权成功”；证据分级见 `research/` 下的笔记。
 - 不修改 sibling LSPrivilege 仓库；接入是后续独立阶段。

@@ -1,12 +1,23 @@
-build/
-*.so
-artifacts/bootdump/
-research/pagemap/op
-research/pagemap/nametest
-research/pagemap/mmaptest
-research/pagemap/mpbin
-research/pagemap/trigtest
+# Build products and device images stay out of git.
 artifacts/
+
+# Native/build outputs
+*.o
+*.a
+*.so
+*.ko
+*.elf
+build/
+target/
+__pycache__/
+
+# Device/flash images, OTA packages, APKs
+*.img
+*.zip
+*.apk
+*.bin
+
+# External PoC snapshots / kernel sources (not distributed; see README)
 references/
 research/kernelsrc/
 research/badspin/
@@ -15,4 +26,7 @@ research/cve-2022-22063/
 research/cve-2023-20938/
 research/cve-2026-98260/
 research/perf_PoC/
-config-*.gz
+
+# Editor/OS noise
+.DS_Store
+*.swp
