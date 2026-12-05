@@ -6,3 +6,13 @@ research/pagemap/nametest
 research/pagemap/mmaptest
 research/pagemap/mpbin
 research/pagemap/trigtest
+artifacts/
+references/
+research/kernelsrc/
+research/badspin/
+research/cve-2020-0041/
+research/cve-2022-22063/
+research/cve-2023-20938/
+research/cve-2026-98260/
+research/perf_PoC/
+config-*.gz
