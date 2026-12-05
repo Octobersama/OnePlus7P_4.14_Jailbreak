@@ -96,42 +96,49 @@
   - `-s <serial>` 指定设备；`-k` 保留设备 payload；
   - `-r <package>`：启动应用并把其进程 cred 改为 root（自动 `pm enable` +
     `resolve-activity` + `am start`），同时 `LSPRIV_PERMISSIVE=1`；
-  - `-d`：启动用户态 su 守护（见下节）；
+  - `-m`：启动 Magisk 守护（会话级，见下节）；
   - 结束时清理 `/data/local/tmp` 下的 payload 与 `log_*.txt`。
 - 环境变量：`LSPRIV_TARGET_PID`、`LSPRIV_PERMISSIVE`；
   `LSPRIV_WTEST_BOOTID` 仅为手工诊断（不要使用，会破坏 boot_id）。
 - 构建：`make -C research/cve-2026-43499/attempt/exploit NDK=<ndk>`。
 - 日志：`/data/local/tmp/log_*.txt`（关键行：`cred ... ok=1`、`uid=0(root)`）。
 
-## 用户态 su 守护（会话级）
+## Magisk 会话级 root（交接）
 
-KernelSU 需要解锁刷机，暂不可用；`su --daemon` 提供会话级替代：
+KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的
+`--daemon` 手动模式（无 boot 补丁，会话级）：
 
-- 启动：`run-root -d`。`LD_PRELOAD=preload.so ./su --daemon` 中 constructor
-  完成利用并把**守护进程自身** cred 改为 root；`main()` 双 fork + `setsid`
-  脱离 adb，监听 `/data/local/tmp/temp_su.sock`（0666）。
-- 协议：客户端发 `mode('C'/'I')` + `cwd`（`C` 再发 `cmd`）；daemon fork 后
-  `chdir(cwd)`、exec `sh -c`/`sh -i`，stdio 经 socket 转发。
+- 机制：`get_magisk_tmp()` 要求 `/debug_ramdisk/.magisk` 存在，且
+  `/proc/self/exe` 位于该 tmpfs。启动脚本
+  `scripts/device/magisk-setup.sh` 因此：
+  1) `mount -t tmpfs magisk /debug_ramdisk`；
+  2) `mkdir -p /debug_ramdisk/.magisk/device`；
+  3) 把 magisk 二进制复制到 `/debug_ramdisk/magisk`；
+  4) 以 root（LD_PRELOAD 利用后的进程）
+     `setsid /debug_ramdisk/magisk --daemon`。
+- 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0），
+  所以 `su` 客户端也必须走 `/debug_ramdisk/magisk`。
 - 关键修复：`cred->securebits`（cred+36）默认 `0x2f`，含 `SECBIT_NOROOT`；
-  root 进程 exec 后不再被授予 caps（`CapEff=0`），在 0771 的
-  `/data/local/tmp` 上 `touch`/`bind` 都是 EACCES。利用中补写 `cred+36=0`，
-  实测 `CapEff=ffffffffffffffff`。
-- 安全状态：daemon 以 **permissive** 运行（与 `-r` 同）；重启恢复 Enforcing。
-- 实测：`/data/local/tmp/su -c 'pwd; id -u; touch t4'` → 保留客户端 cwd、
-  `uid=0`、写入成功；`/data/system` 下写测试文件成功。
-- 死路：把 `cred->security` 的 SID（blob+4）改为 1（kernel）会让进程立即死亡；
-  一次同型实验伴随 `rt_mutex_adjust_prio_chain` panic
-  （`evidence/ramoops-race-20261205.txt`）。因此不做 SID 改写。
-- 局限：会话级、无开机自启；应用经系统 PATH 找 `su`（不含
-  `/data/local/tmp`），需要显式路径或应用内可配置路径。真正的全局 `su`
-  需要内核级拦截（即 KernelSU）。
+  root 进程 exec 后子进程不再获得 caps（`CapEff=0`），DAC 操作
+  （0771 目录 `touch`/`bind`）全部 EACCES。利用中补写 `cred+36=0` 后
+  实测 `CapEff=ffffffffffffffff`；Magisk 的 `su` 能跑同样依赖这条修复。
+- 策略：`/data/adb/magisk.db` 预置 `root_access=3` 与
+  `policies(uid=2000, policy=2)`（DENY=0 / QUERY=1 / ALLOW=2），
+  否则 ADB shell 的 `su` 被拒；`scripts/device/magisk-seed.sh` 负责。
+- 安全状态：daemon 以 **permissive** 运行（与 `-r` 同）；重启恢复 Enforcing，
+  tmpfs 挂载与 daemon 一并消失。
+- 实测：`/debug_ramdisk/magisk -v` → `31.1:MAGISK:R`；
+  `su -c id` → `uid=0(root)`；`ps` 可见 `magiskd`。
+- 局限：应用仍按 PATH 找 `su`（不含 `/debug_ramdisk`），需要显式路径或
+  应用内可配置；模块（magic mount）依赖 boot 阶段，当前不可用；真正的
+  全局 `su` 仍需内核级拦截（KernelSU）。
 
 ## 局限与风险
 
 - 会话级临时 root；`su` 仅在 `/data/local/tmp` 且会话有效；重启即恢复。
 - 换 fops 的毫秒窗口内，系统 ashmem 打开会走 holder 表（表已补齐 ashmem 语义，
   但 read/write 槽仍是 configfs 原语）。
-- `-r` / `-d` 模式会临时 permissive；测完请重启。
+- `-r` / `-m` 模式会临时 permissive；测完请重启。
 - 本设备 `ro.boot.flash.locked=1`、verifiedbootstate=green、verity enforcing；
   `/proc/config.gz` 可读（36731 字节），可用于确认内核配置。
 

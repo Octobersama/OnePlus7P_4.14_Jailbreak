@@ -371,3 +371,24 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   `/data/system` 下写测试文件成功；daemon 以 permissive 运行，重启恢复
   Enforcing。
 - **工具**：`run-root.sh`/`run-root.bat` 增加 `-d`；`make` 同时产出 `su`。
+
+## 2026-12-05（Magisk 交接；KSU LKM 记为未来目标）
+
+- **方向调整**：自实现的用户态 su 守护已移除（`su_daemon.c` 删除、`-d` 移除），
+  改用 **Magisk 会话级 root**：`run-root -m`。
+- **Magisk 机制**：`get_magisk_tmp()` 要求 `/debug_ramdisk/.magisk` 且
+  `/proc/self/exe` 位于该 tmpfs。`scripts/device/magisk-setup.sh` 负责
+  `mount -t tmpfs`、建 `.magisk/device`、复制二进制、`--daemon`；
+  `magisk-seed.sh` 预置 `root_access=3` 与 `policies(uid=2000, policy=2,
+  ALLOW)`（DENY=0 / QUERY=1 / ALLOW=2）。
+- **实测**：`/debug_ramdisk/magisk -v` → `31.1:MAGISK:R`；`su -c id` →
+  `uid=0(root)`；`ps` 可见 `magiskd`；客户端必须是同一 inode 的
+  `/debug_ramdisk/magisk`（或 uid 0）。
+- **securebits 结论保留**：`cred->securebits`（cred+36）默认 `0x2f` 含
+  `SECBIT_NOROOT`，root exec 后子进程 `CapEff=0`、DAC 全 EACCES；
+  利用中补写 0 后 `CapEff=ffffffffffffffff`，Magisk 的 `su` 依赖此修复。
+- **未来目标（用户提出）**：自编译适配 4.14.190 的 KSU 驱动模块，运行期
+  `insmod`（不刷 boot、会话级）。需处理：`sign_enforce`（可用 R/W 清零）、
+  `MODVERSIONS` CRC（复现构建或 patch `check_version`）、无
+  `KPROBES`/`FUNCTION_TRACER` 下的 hook（syscall 表 patch）与逐内核匹配。
+  记录于 `research/KERNELSU_PLAN.md`，不做当前交付。

@@ -110,19 +110,37 @@
 
 ## 决策与进展（2026-12-05）
 
-- 用户选择**暂不解锁**，先走**路径 D**：用户态 su 守护。
-- **已实现并验证**：`run-root -d` 启动 `su --daemon`（`su_daemon.c`），
-  利用在守护进程内把自身 cred 改为 root，双 fork + setsid 脱离 adb，
-  监听 `/data/local/tmp/temp_su.sock`；客户端 `su -c '<cmd>'` 转发 cwd + 命令。
-  daemon 以 `LSPRIV_PERMISSIVE=1` 运行（同 `-r`），重启恢复 Enforcing。
-  关键修复：`cred->securebits`（cred+36）默认 `0x2f` 含 `SECBIT_NOROOT`，
-  必须清零，否则 root exec 后的子进程 `CapEff=0`，DAC 操作（0771 目录
-  `touch`/`bind`）全部 EACCES。
-- **死路记录**：把 `cred->security` 的 SID 改成 1（kernel）会让进程立即死亡；
-  同型实验伴随一次 `rt_mutex_adjust_prio_chain` panic（`evidence/ramoops-race-20261205.txt`）。
-  因此不做 SID 改写，daemon 走 permissive。
+- 用户选择**暂不解锁**，先走**路径 D**；随后将自实现的 su 守护替换为
+  **Magisk 交接**（`run-root -m`，会话级）：tmpfs + `magiskd --daemon` +
+  预置策略，`/debug_ramdisk/magisk su -c '<cmd>'` 可用（实测
+  `31.1:MAGISK:R`、`uid=0(root)`）。详见 `docs/root-chain-summary.md`。
 - **路径 A 仍待解锁**：若后续接受解锁（数据清空），按本文步骤用
   KernelSU-Next legacy 源码集成并刷 boot。
+- **死路记录**：把 `cred->security` 的 SID 改成 1（kernel）会让进程立即死亡；
+  同型实验伴随一次 `rt_mutex_adjust_prio_chain` panic
+  （`evidence/ramoops-race-20261205.txt`）。不做 SID 改写。
+- **可复用修复**：`cred->securebits`（cred+36）默认 `0x2f`（含
+  `SECBIT_NOROOT`），root exec 后的子进程 `CapEff=0`，DAC 全 EACCES；
+  利用中补写 0 后 `CapEff=ffffffffffffffff`。Magisk 的 `su` 能工作
+  依赖这条修复。
+
+## 未来目标：自编译 KSU 驱动模块（非 GKI LKM，仅会话级）
+
+用户提出：自行构建适配 4.14.190 的 KernelSU 驱动模块，运行期 `insmod`
+加载（不刷 boot、不持久化），替代源码集成。原理可行，但需先解决：
+
+1. **签名**：`CONFIG_MODULE_SIG_FORCE=y`；加载前用任意内核 R/W 清零
+   `sig_enforce` 或改写 module_sig_check（本仓库已有 R/W 原语）。
+2. **符号 CRC**：`CONFIG_MODVERSIONS=y`，模块 `__versions` 必须匹配；可选
+   (a) 用 OnePlusOSS `oneplus/SM8150_R_10.0` + 本机 config 复现构建；
+   (b) patch `check_version`（放宽符号兼容检查，风险高）。
+3. **Hooking**：本机无 `KPROBES`、无 `FUNCTION_TRACER/DYNAMIC_FTRACE`；
+   "manual hooks" 是源码级补丁，模块无法使用。模块需改用 syscall 表
+   patch（`CONFIG_KALLSYMS_ALL=y`，可解析 `sys_call_table`）等运行期方案。
+4. **持久性**：仅会话级，重启消失；与临时 root 同等生命周期。
+5. **交付**：模块必须与目标内核逐字匹配，不能跨版本复用。
+
+结论：理论可行、工程与风险都大，记录为未来实验目标，不作为当前交付。
 
 ## 待决策
 

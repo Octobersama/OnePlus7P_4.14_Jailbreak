@@ -31,5 +31,3 @@ research/perf_PoC/
 .DS_Store
 *.swp
 
-# built su daemon binary
-research/cve-2026-43499/attempt/exploit/su

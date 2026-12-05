@@ -32,7 +32,7 @@ ABI:    arm64-v8a
 | CVE-2026-43499 链路 | **可用**：sigreturn 栈覆盖 + configfs 读写原语 + `cred` 改写，`uid=0(root)`，SELinux 保持 `Enforcing` |
 | 任意内核 R/W | **可用**（毫秒级窗口；写后立即还原并校验） |
 | 应用级 root | **可用**：`run-root -r <package>` 给指定应用进程 root（测试期 `permissive`） |
-| 用户态 su 守护 | **可用**：`run-root -d` 启动 `su --daemon`（会话级，`permissive`）；`/data/local/tmp/su -c '<cmd>'` |
+| Magisk 会话级 root | **可用**：`run-root -m`（tmpfs + magiskd，`permissive`）；`/debug_ramdisk/magisk su -c '<cmd>'` |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
 | KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
 | 持久化 | 无：root 只存在于注入进程，重启即恢复 |
@@ -53,9 +53,10 @@ run-root.bat -s <serial>            # Windows
 # 3. 给指定应用进程 root（会临时 permissive）
 run-root.bat -s <serial> -r bin.mt.plus
 
-# 4. 会话级用户态 su 守护（permissive；重启恢复）
-run-root.bat -s <serial> -d
-#   之后：/data/local/tmp/su -c 'id'
+# 4. 会话级 root：启动 Magisk 守护（permissive；重启恢复）
+tooling/fetch-magisk.sh v31.1 artifacts/magisk   # 首次：取 Magisk 二进制
+run-root.bat -s <serial> -m
+#   之后：/debug_ramdisk/magisk su -c 'id'
 ```
 
 成功时输出包含：
@@ -75,8 +76,8 @@ research/cve-2026-43499/     GhostLock 源码分析、可达性探针与完整�
   attempt/exploit/           最终利用（sigreturn/holder/fops/cred）
 research/STATUS.md           实验时间线
 profiles/                    设备符号与结构体偏移
-tooling/                     OTA/boot/kallsyms/结构体提取工具
-scripts/device/              设备端脚本
+tooling/                     OTA/boot/kallsyms/结构体提取工具；fetch-magisk.sh 取 Magisk 二进制
+scripts/device/              设备端脚本（magisk-setup.sh / magisk-seed.sh）
 evidence/                    结论引用的原始日志
 artifacts/                   不入库：OTA、boot/vmlinux、构建产物
 references/                  不入库：外部 PoC/源码快照
