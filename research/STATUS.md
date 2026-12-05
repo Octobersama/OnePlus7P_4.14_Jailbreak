@@ -227,6 +227,10 @@ No root obtained.
   确认 write 是否落地；同时排查 `try_cfi_stage` 的 configfs 读回偏移。
 
 ## 2026-12-04（新架构决策：栈驻留 fake 结构 + perf 泄漏栈地址）
+
+> 已过时：fops 布局与读/写原语以下方 2026-12-05 节为准（open@0x60、
+> read→configfs_read_file、write→configfs_write_bin_file）。本节保留为历史记录。
+
 - 结论：skb 页回收在本机 **从未成功**（7+ 次启动里每次真正生效的 walk 都读到
   leftmost=0）。继续调 SLUB 收益低。
 - 设计（待实现）：
