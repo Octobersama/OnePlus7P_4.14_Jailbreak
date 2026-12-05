@@ -1,0 +1,127 @@
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Vulnerability test mode
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+[x] Trigger vulnerability... (mode = 1)
+TEST: 0/5
+[x] Found binder_proc's inner_lock offset: -3 (vuln_fd 0)
+

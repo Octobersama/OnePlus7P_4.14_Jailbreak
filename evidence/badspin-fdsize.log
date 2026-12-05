@@ -1,0 +1,1690 @@
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Waiting for timer threads
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[7] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[10] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[6] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[15] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[11] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[32] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[34] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[36] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[40] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[35] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[27] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[24] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[39] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[29] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[33] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[28] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[42] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[47] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[41] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[44] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[46] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[38] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[31] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[26] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[13] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[43] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[9] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[23] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[49] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[30] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[25] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[48] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[19] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[0] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[4] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[20] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[17] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[8] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[16] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[22] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[5] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[2] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[3] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[18] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[45] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[12] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[21] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[1] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[14] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+dup[37] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Shaping physical memory
+..................................................
+[x] Failed.
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Waiting for timer threads
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[0] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[4] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[3] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[2] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[1] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[24] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[6] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[33] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[8] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[34] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[13] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[35] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[37] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[42] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[46] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[48] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[43] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[40] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[41] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[27] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[28] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[47] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[44] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[45] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[49] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[39] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[38] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[14] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[19] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[16] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[25] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[22] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[31] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[32] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[21] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[30] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[10] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[26] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[15] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[29] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[18] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[20] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[17] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[23] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[11] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[36] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[5] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[12] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[9] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+dup[7] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Shaping physical memory
+..................................................
+[x] Failed.
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Waiting for timer threads
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[0] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[29] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[7] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[18] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[6] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[14] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[34] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[23] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[33] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[40] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[27] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[39] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[8] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[26] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[31] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[36] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[30] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[32] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[38] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[37] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[22] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[35] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[25] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[28] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[24] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[49] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[41] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[47] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[20] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[21] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[48] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[13] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[44] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[1] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[9] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[46] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[45] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[19] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[10] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[42] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[16] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[12] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[11] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[15] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[4] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[3] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[43] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[5] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[2] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+dup[17] FDSize=64
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Shaping physical memory
+..................................................
+[x] Failed.
+
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger use-after-free
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Finish spinning at spin_lock()
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Trigger vulnerability... (mode = 3)
+[x] Waiting for timer threads

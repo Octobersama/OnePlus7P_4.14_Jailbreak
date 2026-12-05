@@ -1,0 +1,110 @@
+[06:24:43.634] [+] preload starting pid=10570
+
+[06:24:43.635] uid_before=2000 gid=2000 euid=2000
+
+[32m[+] [0mpreload starting pid=10570
+[32m[+] [0mstartup context pid=10570 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[06:24:43.637] [+] startup context pid=10570 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[32m[+] [0mstartup limits pid=10570 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[06:24:43.639] [+] startup limits pid=10570 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mbuild config pid=10570 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[32m[+] [0mp0 profile pid=10570 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[06:24:43.640] [+] build config pid=10570 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[06:24:43.644] [+] p0 profile pid=10570 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[33m[*] [0mperf sample ip=ffffff8e59b82ed0
+[06:24:43.744] [*] perf sample ip=ffffff8e59b82ed0
+
+[33m[*] [0mperf sample ip=ffffff8e59b81ea8
+[06:24:43.748] [*] perf sample ip=ffffff8e59b81ea8
+
+[33m[*] [0mperf sample ip=ffffff8e59b81ea8
+[06:24:43.750] [*] perf sample ip=ffffff8e59b81ea8
+
+[33m[*] [0mperf sample ip=ffffff8e59b81ea8
+[06:24:43.752] [*] perf sample ip=ffffff8e59b81ea8
+
+[33m[*] [0mperf sample ip=ffffff8e59b7c45c
+[06:24:43.753] [*] perf sample ip=ffffff8e59b7c45c
+
+[33m[*] [0mperf sample ip=ffffff8e59b7c3e4
+[06:24:43.755] [*] perf sample ip=ffffff8e59b7c3e4
+
+[33m[*] [0mperf sample ip=ffffff8e59b804cc
+[33m[*] [0mperf sample ip=ffffff8e59b7c3f4
+[06:24:43.756] [*] perf sample ip=ffffff8e59b804cc
+
+[06:24:43.758] [*] perf sample ip=ffffff8e59b7c3f4
+
+[33m[*] [0mperf kaslr head=32752 tail=0 samples=2043
+[06:24:43.759] [*] perf kaslr head=32752 tail=0 samples=2043
+
+[33m[*] [0mperf kaslr votes=607 slide=0000000e51a00000
+[06:24:43.761] [*] perf kaslr votes=607 slide=0000000e51a00000
+
+[32m[+] [0mperf-kaslr-ok pid=10570 base=ffffff8e59a80000 slide=0000000e51a00000
+[06:24:43.762] [+] perf-kaslr-ok pid=10570 base=ffffff8e59a80000 slide=0000000e51a00000
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[06:24:45.961] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[06:24:47.592] [*] start finding collisisons
+
+[33m[*] [0mtarget    00000078df8b40e0
+[06:24:47.597] [*] target    00000078df8b40e0
+
+[33m[*] [0m  00000065ef495b28
+[06:24:49.406] [*]   00000065ef495b28
+
+[33m[*] [0m  00000065efc5c960
+[06:24:51.293] [*]   00000065efc5c960
+
+[33m[*] [0m  00000065f0e6e9f0
+[06:24:54.736] [*]   00000065f0e6e9f0
+
+[33m[*] [0m  00000065f11a3398
+[06:24:55.919] [*]   00000065f11a3398
+
+[33m[*] [0m  00000065f1306eb0
+[06:24:56.823] [*]   00000065f1306eb0
+
+[33m[*] [0mfound 5 collisisons
+[06:24:56.826] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffe8c82b8000
+[06:24:59.580] [*] PERF_MM_MATCH=ffffffe8c82b8000
+
+[33m[*] [0mKernelSnitch child mm=ffffffe8c82b8000
+[06:24:59.591] [*] KernelSnitch child mm=ffffffe8c82b8000
+
+[33m[*] [0mprepare page base=ffffffe8c82b8000 leaked=ffffffe8c82b8000 mode=0
+[06:24:59.593] [*] prepare page base=ffffffe8c82b8000 leaked=ffffffe8c82b8000 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=1407
+[06:24:59.599] [*] prepare reclaim close memfd leak=1407
+
+[33m[*] [0mprepare reclaim sends done
+[06:24:59.602] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[06:24:59.606] [*] done
+
+[33m[*] [0mmain route start page_base=ffffffe8c82b8000 fake_lock=ffffffe8c82b84d0 fake_w0=ffffffe8c82b93a0
+[06:25:00.943] [*] main route start page_base=ffffffe8c82b8000 fake_lock=ffffffe8c82b84d0 fake_w0=ffffffe8c82b93a0
+
+[33m[*] [0msigreturn main fire before
+[06:25:08.951] [*] sigreturn main fire before
+
+[33m[*] [0msigframe uc=0x75eedea940 base=0x75eedeab10 off=0 magic=46508001 k_b8=0x75eedea9f8 m_b8=00000000 k_1d0=0x75eedeab10 m_1d0=46508001
+[06:25:08.955] [*] sigframe uc=0x75eedea940 base=0x75eedeab10 off=0 magic=46508001 k_b8=0x75eedea9f8 m_b8=00000000 k_1d0=0x75eedeab10 m_1d0=46508001
+
+[33m[*] [0msigprobe ip=ffffff8e59a8a300 tid=69187628181834 abi=2 x27=00000000fffffff2 sp=ffffff802011bbf0
+[06:25:08.959] [*] sigprobe ip=ffffff8e59a8a300 tid=69187628181834 abi=2 x27=00000000fffffff2 sp=ffffff802011bbf0
+
+[33m[*] [0msigprobe ip=ffffff8e59a8aa10 tid=69187628181834 abi=2 x27=0000000046508001 sp=ffffff802011bbf0
+[06:25:08.961] [*] sigprobe ip=ffffff8e59a8aa10 tid=69187628181834 abi=2 x27=0000000046508001 sp=ffffff802011bbf0
+

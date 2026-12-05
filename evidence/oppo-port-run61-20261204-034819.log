@@ -1,0 +1,101 @@
+[03:48:19.217] [+] preload starting pid=4345
+
+[32m[+] [0mpreload starting pid=4345
+[32m[+] [0mstartup context pid=4345 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[03:48:19.219] uid_before=2000 gid=2000 euid=2000
+
+[32m[+] [0mstartup limits pid=4345 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[03:48:19.222] [+] startup context pid=4345 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[32m[+] [0mbuild config pid=4345 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[03:48:19.224] [+] startup limits pid=4345 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mp0 profile pid=4345 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[03:48:19.226] [+] build config pid=4345 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[03:48:19.228] [+] p0 profile pid=4345 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[33m[*] [0mperf sample ip=ffffff90d4f82ed0
+[33m[*] [0mperf sample ip=ffffff90d4f7e670
+[03:48:19.328] [*] perf sample ip=ffffff90d4f82ed0
+
+[33m[*] [0mperf sample ip=ffffff90d4f7c42c
+[03:48:19.332] [*] perf sample ip=ffffff90d4f7e670
+
+[33m[*] [0mperf sample ip=ffffff90d4e83cd8
+[03:48:19.333] [*] perf sample ip=ffffff90d4f7c42c
+
+[33m[*] [0mperf sample ip=ffffff90d4f804e8
+[03:48:19.335] [*] perf sample ip=ffffff90d4e83cd8
+
+[33m[*] [0mperf sample ip=ffffff90d4f804f0
+[03:48:19.337] [*] perf sample ip=ffffff90d4f804e8
+
+[33m[*] [0mperf sample ip=ffffff90d4f7d1cc
+[03:48:19.338] [*] perf sample ip=ffffff90d4f804f0
+
+[33m[*] [0mperf sample ip=ffffff90d4f7e628
+[03:48:19.340] [*] perf sample ip=ffffff90d4f7d1cc
+
+[33m[*] [0mperf kaslr head=32752 tail=0 samples=2047
+[03:48:19.341] [*] perf sample ip=ffffff90d4f7e628
+
+[03:48:19.343] [*] perf kaslr head=32752 tail=0 samples=2047
+
+[33m[*] [0mperf kaslr votes=714 slide=00000010cce00000
+[03:48:19.345] [*] perf kaslr votes=714 slide=00000010cce00000
+
+[32m[+] [0mperf-kaslr-ok pid=4345 base=ffffff90d4e80000 slide=00000010cce00000
+[03:48:19.346] [+] perf-kaslr-ok pid=4345 base=ffffff90d4e80000 slide=00000010cce00000
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[03:48:21.534] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[33m[*] [0mtarget    0000007da2b8b0e0
+[03:48:23.210] [*] start finding collisisons
+
+[03:48:23.213] [*] target    0000007da2b8b0e0
+
+[33m[*] [0m  0000006ab25beeb0
+[03:48:24.762] [*]   0000006ab25beeb0
+
+[33m[*] [0m  0000006ab32f9888
+[03:48:27.486] [*]   0000006ab32f9888
+
+[33m[*] [0m  0000006ab4ec9708
+[03:48:32.440] [*]   0000006ab4ec9708
+
+[33m[*] [0m  0000006ab5bc9f08
+[03:48:35.126] [*]   0000006ab5bc9f08
+
+[33m[*] [0m  0000006ab5f3caa0
+[03:48:36.310] [*]   0000006ab5f3caa0
+
+[33m[*] [0mfound 5 collisisons
+[03:48:36.313] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffdd6fe45b00
+[03:48:39.083] [*] PERF_MM_MATCH=ffffffdd6fe45b00
+
+[33m[*] [0mKernelSnitch child mm=ffffffdd6fe45b00
+[03:48:39.093] [*] KernelSnitch child mm=ffffffdd6fe45b00
+
+[33m[*] [0mprepare page base=ffffffdd6fe40000 leaked=ffffffdd6fe45b00 mode=0
+[03:48:39.095] [*] prepare page base=ffffffdd6fe40000 leaked=ffffffdd6fe45b00 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=1407
+[03:48:39.102] [*] prepare reclaim close memfd leak=1407
+
+[33m[*] [0mprepare reclaim sends done
+[03:48:39.105] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[03:48:39.109] [*] done
+
+[33m[*] [0mmain route start page_base=ffffffdd6fe40000 fake_lock=ffffffdd6fe404d0 fake_w0=ffffffdd6fe413a0
+[03:48:40.401] [*] main route start page_base=ffffffdd6fe40000 fake_lock=ffffffdd6fe404d0 fake_w0=ffffffdd6fe413a0
+
+[33m[*] [0msigreturn main fire before
+[03:48:48.405] [*] sigreturn main fire before
+

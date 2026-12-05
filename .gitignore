@@ -1,18 +1,8 @@
-# Downloaded images, OTA packages, build outputs
-artifacts/
-references/
-*.img
-*.zip
-*.apk
-*.bin
-*.elf
-*.o
-*.so
-*.ko
 build/
-target/
-__pycache__/
-
-# Editor/OS noise
-.DS_Store
-*.swp
+*.so
+artifacts/bootdump/
+research/pagemap/op
+research/pagemap/nametest
+research/pagemap/mmaptest
+research/pagemap/mpbin
+research/pagemap/trigtest

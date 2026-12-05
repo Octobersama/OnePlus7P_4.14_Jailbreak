@@ -1,0 +1,17 @@
+[07:12:53.325] [+] preload starting pid=28811
+
+[32m[+] [0mpreload starting pid=28811
+[32m[+] [0mstartup context pid=28811 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[07:12:53.327] uid_before=2000 gid=2000 euid=2000
+
+[32m[+] [0mstartup limits pid=28811 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[07:12:53.330] [+] startup context pid=28811 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[32m[+] [0mbuild config pid=28811 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[07:12:53.331] [+] startup limits pid=28811 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mp0 profile pid=28811 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[07:12:53.332] [+] build config pid=28811 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[07:12:53.334] [+] p0 profile pid=28811 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+

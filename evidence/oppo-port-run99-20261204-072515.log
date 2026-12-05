@@ -1,0 +1,335 @@
+[07:25:14.842] [+] preload starting pid=13210
+
+[32m[+] [0mpreload starting pid=13210
+[07:25:14.844] uid_before=2000 gid=2000 euid=2000
+
+[32m[+] [0mstartup context pid=13210 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+[32m[+] [0mstartup limits pid=13210 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+[07:25:14.846] [+] startup context pid=13210 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[07:25:14.847] [+] startup limits pid=13210 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[32m[+] [0mbuild config pid=13210 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+[32m[+] [0mp0 profile pid=13210 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+[07:25:14.849] [+] build config pid=13210 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[07:25:14.851] [+] p0 profile pid=13210 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[33m[*] [0mperf sample ip=ffffff81b0582ed0
+[07:25:15.264] [*] perf sample ip=ffffff81b0582ed0
+
+[33m[*] [0mperf sample ip=ffffff81b048dd9c
+[07:25:15.267] [*] perf sample ip=ffffff81b048dd9c
+
+[33m[*] [0mperf sample ip=ffffff81b057e618
+[07:25:15.269] [*] perf sample ip=ffffff81b057e618
+
+[33m[*] [0mperf sample ip=ffffff81b048ddb4
+[07:25:15.271] [*] perf sample ip=ffffff81b048ddb4
+
+[33m[*] [0mperf sample ip=ffffff81b048de9c
+[07:25:15.273] [*] perf sample ip=ffffff81b048de9c
+
+[33m[*] [0mperf sample ip=ffffff81b048de88
+[07:25:15.275] [*] perf sample ip=ffffff81b048de88
+
+[33m[*] [0mperf sample ip=ffffff81b057c42c
+[07:25:15.276] [*] perf sample ip=ffffff81b057c42c
+
+[33m[*] [0mperf sample ip=ffffff81b04fbdbc
+[07:25:15.278] [*] perf sample ip=ffffff81b04fbdbc
+
+[33m[*] [0mperf kaslr head=32752 tail=0 samples=2039
+[07:25:15.280] [*] perf kaslr head=32752 tail=0 samples=2039
+
+[33m[*] [0mperf kaslr votes=164 slide=00000001a8400000
+[07:25:15.281] [*] perf kaslr votes=164 slide=00000001a8400000
+
+[32m[+] [0mperf-kaslr-ok pid=13210 base=ffffff81b0480000 slide=00000001a8400000
+[07:25:15.283] [+] perf-kaslr-ok pid=13210 base=ffffff81b0480000 slide=00000001a8400000
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:25:17.478] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:25:19.123] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:25:19.127] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d89dcb968
+[07:25:20.603] [*]   0000005d89dcb968
+
+[33m[*] [0m  0000005d8a04cd70
+[07:25:21.676] [*]   0000005d8a04cd70
+
+[33m[*] [0m  0000005d8a4e0210
+[07:25:23.061] [*]   0000005d8a4e0210
+
+[33m[*] [0m  0000005d8b74a560
+[07:25:26.569] [*]   0000005d8b74a560
+
+[33m[*] [0m  0000005d8be7cef0
+[07:25:28.357] [*]   0000005d8be7cef0
+
+[33m[*] [0mfound 5 collisisons
+[07:25:28.360] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffd12cd62300
+[07:25:30.899] [*] PERF_MM_MATCH=ffffffd12cd62300
+
+[33m[*] [0mKernelSnitch child mm=ffffffd12cd62300
+[07:25:30.909] [*] KernelSnitch child mm=ffffffd12cd62300
+
+[33m[*] [0mprepare page base=ffffffd12cd60000 leaked=ffffffd12cd62300 mode=0
+[07:25:30.911] [*] prepare page base=ffffffd12cd60000 leaked=ffffffd12cd62300 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=1407
+[07:25:30.916] [*] prepare reclaim close memfd leak=1407
+
+[33m[*] [0mprepare reclaim sends done
+[07:25:30.919] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[07:25:30.922] [*] done
+
+[33m[*] [0mmain route start page_base=ffffffd12cd60000 fake_lock=ffffffd12cd604d0 fake_w0=ffffffd12cd613a0
+[07:25:32.210] [*] main route start page_base=ffffffd12cd60000 fake_lock=ffffffd12cd604d0 fake_w0=ffffffd12cd613a0
+
+[33m[*] [0mblocked waiter signal ret=0 errno=0 tid=18747
+[33m[*] [0msigframe uc=0x6d89958a60 base=0x6d89958c30 off=0 magic=46508001 k_b8=0x6d89958b18 m_b8=7a21ba64 k_1d0=0x6d89958c30 m_1d0=46508001
+[07:25:32.318] [*] blocked waiter signal ret=0 errno=0 tid=18747
+
+[07:25:32.318] [*] sigframe uc=0x6d89958a60 base=0x6d89958c30 off=0 magic=46508001 k_b8=0x6d89958b18 m_b8=7a21ba64 k_1d0=0x6d89958c30 m_1d0=46508001
+
+[33m[*] [0mpselect returned attempt=1 ret=120 errno=0 calls=5920 success=5921 delay=50000
+[07:25:40.234] [*] pselect returned attempt=1 ret=120 errno=0 calls=5920 success=5921 delay=50000
+
+[33m[*] [0mpselect cfi miss attempt=1/24 step=4 errno=0; refreshing FOPS page
+[07:25:40.239] [*] pselect cfi miss attempt=1/24 step=4 errno=0; refreshing FOPS page
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:25:42.875] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:25:44.902] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:25:44.906] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d86c2d448
+[07:25:46.600] [*]   0000005d86c2d448
+
+[33m[*] [0m  0000005d86eac840
+[07:25:47.678] [*]   0000005d86eac840
+
+[33m[*] [0m  0000005d87342cf0
+[07:25:49.081] [*]   0000005d87342cf0
+
+[33m[*] [0m  0000005d87afaab0
+[07:25:50.972] [*]   0000005d87afaab0
+
+[33m[*] [0m  0000005d87d1cbc0
+[07:25:51.999] [*]   0000005d87d1cbc0
+
+[33m[*] [0mfound 5 collisisons
+[07:25:52.002] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffd13291cd00
+[07:25:55.080] [*] PERF_MM_MATCH=ffffffd13291cd00
+
+[33m[*] [0mKernelSnitch child mm=ffffffd13291cd00
+[07:25:55.091] [*] KernelSnitch child mm=ffffffd13291cd00
+
+[33m[*] [0mprepare page base=ffffffd132918000 leaked=ffffffd13291cd00 mode=0
+[07:25:55.094] [*] prepare page base=ffffffd132918000 leaked=ffffffd13291cd00 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=1824
+[07:25:55.100] [*] prepare reclaim close memfd leak=1824
+
+[33m[*] [0mprepare reclaim sends done
+[07:25:55.102] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[07:25:55.106] [*] done
+
+[33m[*] [0mpselect returned attempt=2 ret=119 errno=0 calls=4468 success=4468 delay=30000
+[07:25:57.067] [*] pselect returned attempt=2 ret=119 errno=0 calls=4468 success=4468 delay=30000
+
+[33m[*] [0mpselect cfi miss attempt=2/24 step=4 errno=0; refreshing FOPS page
+[07:25:57.071] [*] pselect cfi miss attempt=2/24 step=4 errno=0; refreshing FOPS page
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:25:59.743] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:26:01.791] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:26:01.795] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d869ca130
+[07:26:03.137] [*]   0000005d869ca130
+
+[33m[*] [0m  0000005d87bbf0d8
+[07:26:06.620] [*]   0000005d87bbf0d8
+
+[33m[*] [0m  0000005d87f83ef8
+[07:26:07.905] [*]   0000005d87f83ef8
+
+[33m[*] [0m  0000005d8990fb58
+[07:26:12.562] [*]   0000005d8990fb58
+
+[33m[*] [0m  0000005d8aa7f6d8
+[07:26:15.947] [*]   0000005d8aa7f6d8
+
+[33m[*] [0mfound 5 collisisons
+[07:26:15.954] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffd13fa16580
+[07:26:18.859] [*] PERF_MM_MATCH=ffffffd13fa16580
+
+[33m[*] [0mKernelSnitch child mm=ffffffd13fa16580
+[07:26:18.871] [*] KernelSnitch child mm=ffffffd13fa16580
+
+[33m[*] [0mprepare page base=ffffffd13fa10000 leaked=ffffffd13fa16580 mode=0
+[07:26:18.873] [*] prepare page base=ffffffd13fa10000 leaked=ffffffd13fa16580 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=2048
+[07:26:18.879] [*] prepare reclaim close memfd leak=2048
+
+[33m[*] [0mprepare reclaim sends done
+[07:26:18.881] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[07:26:18.885] [*] done
+
+[33m[*] [0mpselect returned attempt=3 ret=121 errno=0 calls=4858 success=4858 delay=70000
+[07:26:20.960] [*] pselect returned attempt=3 ret=121 errno=0 calls=4858 success=4858 delay=70000
+
+[33m[*] [0mpselect cfi miss attempt=3/24 step=4 errno=0; refreshing FOPS page
+[07:26:20.964] [*] pselect cfi miss attempt=3/24 step=4 errno=0; refreshing FOPS page
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:26:23.681] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:26:25.754] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:26:25.757] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d8751dbc8
+[07:26:28.860] [*]   0000005d8751dbc8
+
+[33m[*] [0m  0000005d878f3a78
+[07:26:30.150] [*]   0000005d878f3a78
+
+[33m[*] [0m  0000005d87b0ab30
+[07:26:31.169] [*]   0000005d87b0ab30
+
+[33m[*] [0m  0000005d87e414e8
+[07:26:32.366] [*]   0000005d87e414e8
+
+[33m[*] [0m  0000005d8862b438
+[07:26:34.296] [*]   0000005d8862b438
+
+[33m[*] [0mfound 5 collisisons
+[07:26:34.299] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffd13df68e00
+[07:26:37.430] [*] PERF_MM_MATCH=ffffffd13df68e00
+
+[33m[*] [0mKernelSnitch child mm=ffffffd13df68e00
+[07:26:37.442] [*] KernelSnitch child mm=ffffffd13df68e00
+
+[33m[*] [0mprepare page base=ffffffd13df68000 leaked=ffffffd13df68e00 mode=0
+[07:26:37.444] [*] prepare page base=ffffffd13df68000 leaked=ffffffd13df68e00 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=2266
+[07:26:37.451] [*] prepare reclaim close memfd leak=2266
+
+[33m[*] [0mprepare reclaim sends done
+[07:26:37.453] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[07:26:37.456] [*] done
+
+[33m[*] [0mpselect returned attempt=4 ret=124 errno=0 calls=6674 success=6674 delay=10000
+[07:26:39.597] [*] pselect returned attempt=4 ret=124 errno=0 calls=6674 success=6674 delay=10000
+
+[33m[*] [0mpselect cfi miss attempt=4/24 step=4 errno=0; refreshing FOPS page
+[07:26:39.606] [*] pselect cfi miss attempt=4/24 step=4 errno=0; refreshing FOPS page
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:26:42.336] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:26:44.447] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:26:44.450] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d86f23bf8
+[07:26:46.609] [*]   0000005d86f23bf8
+
+[33m[*] [0m  0000005d873af058
+[07:26:48.000] [*]   0000005d873af058
+
+[33m[*] [0m  0000005d8763f4d8
+[07:26:49.081] [*]   0000005d8763f4d8
+
+[33m[*] [0m  0000005d88eb7898
+[07:26:53.566] [*]   0000005d88eb7898
+
+[33m[*] [0m  0000005d896434f8
+[07:26:55.430] [*]   0000005d896434f8
+
+[33m[*] [0mfound 5 collisisons
+[07:26:55.434] [*] found 5 collisisons
+
+[33m[*] [0mPERF_MM_MATCH=ffffffd12ab5f000
+[07:26:58.291] [*] PERF_MM_MATCH=ffffffd12ab5f000
+
+[33m[*] [0mKernelSnitch child mm=ffffffd12ab5f000
+[07:26:58.303] [*] KernelSnitch child mm=ffffffd12ab5f000
+
+[33m[*] [0mprepare page base=ffffffd12ab58000 leaked=ffffffd12ab5f000 mode=0
+[07:26:58.305] [*] prepare page base=ffffffd12ab58000 leaked=ffffffd12ab5f000 mode=0
+
+[33m[*] [0mprepare reclaim close memfd leak=2477
+[07:26:58.311] [*] prepare reclaim close memfd leak=2477
+
+[33m[*] [0mprepare reclaim sends done
+[07:26:58.313] [*] prepare reclaim sends done
+
+[33m[*] [0mdone
+[07:26:58.317] [*] done
+
+[33m[*] [0mpselect returned attempt=5 ret=121 errno=0 calls=4524 success=4524 delay=100000
+[07:27:00.567] [*] pselect returned attempt=5 ret=121 errno=0 calls=4524 success=4524 delay=100000
+
+[33m[*] [0mpselect cfi miss attempt=5/24 step=4 errno=0; refreshing FOPS page
+[07:27:00.571] [*] pselect cfi miss attempt=5/24 step=4 errno=0; refreshing FOPS page
+
+[33m[*] [0mparameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+[07:27:03.331] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[33m[*] [0mstart finding collisisons
+[07:27:05.489] [*] start finding collisisons
+
+[33m[*] [0mtarget    000000707a4270e0
+[07:27:05.492] [*] target    000000707a4270e0
+
+[33m[*] [0m  0000005d86937c98
+[07:27:06.743] [*]   0000005d86937c98
+
+[33m[*] [0m  0000005d869e31f8
+[07:27:07.543] [*]   0000005d869e31f8
+
+[33m[*] [0m  0000005d86cefa58
+[07:27:08.713] [*]   0000005d86cefa58
+
+[33m[*] [0m  0000005d87d5ddc8
+[07:27:11.974] [*]   0000005d87d5ddc8
+

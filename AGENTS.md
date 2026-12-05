@@ -113,3 +113,10 @@ Use it only with the stated worst case and be ready to reboot.
    matching image/source and verify with disassembly.
 5. The fake-waiter write bridge (fake lock page, rb-tree unlink target, and
    the remaining 4.14 task/cred/fops offsets) is not implemented yet.
+
+## 执行规程
+
+1. 禁止经常汇报进度 只允许汇报重大突破和发现
+2. 禁止非必须需要用户配合操作/决策事件的情况下停止和暂停工作
+3. 工作重点不止是整合现有PoC和CVE相关项目 主要是在设备上跑通利用链并提权Root
+4. 你应该自己根据情况组织策略进行测试 已知信息 结论 研究进度要落盘记录
