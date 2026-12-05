@@ -427,6 +427,7 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
     主次设备号 `mknod` 补齐。
 - 实测（冷启动 `run-root -m`）：`getenforce` = Enforcing；
   `magisk -v` = `31.1:MAGISK:R`；`su -c 'id -u'` = 0；magiskd 运行中；
-  Magisk app UI 显示 `31.1 (31100)`（已安装）；`magisk --install-module`
+  Magisk app UI 在手工流程下显示 `31.1 (31100)`（已安装；脚本流程
+  待在解锁设备上确认）；`magisk --install-module`
   成功写入 `/data/adb/modules`。
 - 会话级、重启清除仍按预期设计。

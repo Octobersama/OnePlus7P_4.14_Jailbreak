@@ -132,7 +132,10 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
 - 实测（冷启动，`run-root -m`）：`getenforce` = `Enforcing`；
   `magisk -v` = `31.1:MAGISK:R`；`su -c 'id -u'` = 0；`magiskd` 运行中；
   应用层 `/system/product/bin/su` 与 daemon 同 inode，app 走 PATH 即可。
-- 应用：Magisk app 显示已安装（31.1），可管理 root 授权；模块安装
+- 应用（**手工流程**已验证）：Magisk app UI 实测显示 `31.1 (31100)`
+  （已安装）；脚本流程下 shell 侧全部条件（Enforcing、`su`、`magiskd`、
+  magic mount 的 PATH su）均已验证，**app UI 待在解锁的设备上确认**。
+- root 授权管理与模块页：待用户解锁后实机确认；模块安装 CLI
   （`magisk --install-module`）已验证写入 `/data/adb/modules`。
 - 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；
   因此 `su` 必须来自 magic-mount 的 PATH 目录或 `/debug_ramdisk/magisk`。
