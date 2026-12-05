@@ -128,7 +128,8 @@
   `LSPRIV_SID_FROM_PID=1` 实验：借 init 的 SID（实测 `osid=1 sid=69`）
   并把 enforcing 写回 1（成功），但 stock 策略不许 init 域 exec
   `/system/bin/sh`（root child status=c800）。下一步是
-  `magiskpolicy --live`（旧版 Magisk 策略）或 KSU 内核 hook。
+  `magiskpolicy --live`（旧版 Magisk；v31 的 applet 只有 su/resetprop，
+  需用旧版加载并先验证策略/ABI 兼容性）或 KSU 内核 hook。
 
 ## 未来目标：自编译 KSU 驱动模块（非 GKI LKM，仅会话级）
 
