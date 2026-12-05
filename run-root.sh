@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
         -s|--serial) SERIAL=${2:-}; [ -n "$SERIAL" ] || { echo "-s needs a value" >&2; exit 2; }; shift 2 ;;
         -m|--magisk) MAGISK=1; ZYG=0; shift ;;
         -z|--zygisk) MAGISK=1; ZYG=1; FORCE_Z=1; shift ;;
-        -lsp|--lsposed) MAGISK=1; ZYG=1; FORCE_LSP=1; shift ;;
+        -lsp|--lsposed) MAGISK=1; ZYG=1; FORCE_Z=1; FORCE_LSP=1; shift ;;
         -n|--self) MAGISK=0; ZYG=0; shift ;;
         -k|--keep) KEEP=1; shift ;;
         -h|--help)
