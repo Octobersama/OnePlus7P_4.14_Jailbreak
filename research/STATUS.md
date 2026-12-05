@@ -252,3 +252,43 @@ No root obtained.
      旧 page/needs_read_fill 写法必然返回 0。
 - 待办：实现 perf 采样泄漏 E 与 stack_fds；holder 线程；fops 表布局；
   与 write 原语对接；boot_id/CFI 验证。
+
+## 2026-12-05：链路打通（uid=0）
+
+### 结论
+CVE-2026-43499（PI-futex proxy-lock rollback）+ signreturn vregs 覆盖 + holder
+select 栈 fops 表，已在 OnePlus 7 Pro（4.14.190-perf+，SELinux Enforcing 启动）
+上拿到 uid=0，root 子进程 `id` 输出：
+`uid=0(root) gid=0(root) groups=0(root),1004(input),... context=u:r:shell:s0`。
+
+### 关键事实
+- holder 必须用 nfds=320 才会走 core_sys_select 的栈路径（640 走 kvmalloc，
+  每次 select 返回即释放）。perf 采样 `get_fd_set` 的 x19（dst）或
+  `do_select` 的 sp+0x3b0 定位 stack_fds；阻塞在 select(NULL) 并屏蔽全部信号，
+  栈上表才不会被 IRQ/用户态间隙写脏。
+- file_operations 布局（iterate_shared backport）：read@0x10、write@0x18、
+  unlocked_ioctl@0x48、open@0x60、flush@0x68、release@0x70。misc_open 用
+  0x60 调 open，且在调用前把 file->private_data 设为 miscdevice（不是 area）；
+  ashmem_open 才把 private_data 换成 ashmem_area。
+- 任意写：configfs_write_bin_file，private_data=ashmem_area，name blob 填
+  bin_buffer@0x48/bin_buffer_size@0x50，无 dentry 依赖；用 boot_id 做 oracle
+  验证（写入 16 字节 → /proc 显示对应 UUID）。
+- 任意读：configfs_read_bin_file 在 misc 文件上必崩：vendor backport 在锁前
+  无条件解引用 dentry->d_fsdata→[+0x58]。改指向 configfs_read_file，
+  needs_read_fill=0 时直接 simple_read_from_buffer(buf,count,ppos,page@0x10,
+  count@0x00)，name blob 设 page 即可任意读。
+- ashmem_open 不清零 slab 对象，set_name 会因残留 area->vma（+0x120）返回
+  EINVAL；需连续 open 挑选干净对象（失败的 fd 保持打开，避免复用脏对象）。
+- root：从 init_task.tasks（TASK_TASKS_OFF 0x558）遍历到本 tgid，取
+  task->cred（0x820），写 cred+4 起 32 字节为 0（uid..fsgid），并把
+  permitted/effective/bset 五个 cap 槽填满；fork+execl 得到 root 子进程。
+- 死路（已证实）：call_usermodehelper 被 CONFIG_STATIC_USERMODEHELPER 固定为
+  空路径（call_usermodehelper_setup 忽略调用者 path，adrp+add rodata 空串），
+  modprobe_path / core_pattern 永远无法执行 helper，permissive 也无效。
+  security_hook_heads 在 __ro_after_init，写原语无法清空 hook 链。
+
+### 复现
+`make -C research/cve-2026-43499/attempt/exploit NDK=...`；
+`adb push preload.so /data/local/tmp/`；`LD_PRELOAD=./preload.so id`。
+日志 /data/local/tmp/log_*.txt 关键行：`cred ... uid=0 euid=0`、
+`root child status=0 uid=0 euid=0`。
