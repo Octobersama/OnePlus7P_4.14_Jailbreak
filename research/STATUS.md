@@ -446,3 +446,16 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
 - 局限：prop 与 daemon 都是运行期状态，软重启/重启后消失；跨软重启需
   boot-patched Magisk 或 KSU 内核模块。脚本：
   `scripts/device/magisk-zygisk.sh`。
+
+## 2026-12-05（Zygisk Next 会话内激活）
+
+- 用户改用 **Zygisk Next**（`zygisksu` 1.5.3 + `zygisk_lsposed`），不要内置。
+- 模块文件先落在 `/data/adb/modules_update`；in-session 移到
+  `/data/adb/modules`，应用其 `sepolicy.rule`，执行 `post-fs-data.sh`
+  （拉起 `zn-daemon`）与 `service.sh`，然后重启 zygote。
+- 实测：出现 `zn-nsdaemon-zygote`、`zn-zygisk-companion64 zygisk_lsposed`，
+  `/data/adb/zygisksu/modules_info` 列出 zygisk_lsposed → 注入成功。
+- 注意：内置 Zygisk 关闭后 App 主页仍显示"Zygisk 禁用"，因为该指示读的是
+  内置 Zygisk 的环境变量；Zygisk Next 不受影响。
+- 脚本：`scripts/device/magisk-zygisknext.sh`；仍是会话级，软重启后需重新
+  激活（`run-root -m` + 该脚本）。

@@ -137,14 +137,22 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
 - 模块页机制：`Tab.MODULES -> Info.env.isActive && LocalModule.loaded()`，
   `loaded()` 只检查 `/data/adb/modules` 是否存在；曾被 `--remove-modules`
   删掉后模块页消失，重建目录即恢复。
-- **Zygisk（会话内可用，已实测）**：注入走 ART **native bridge**，不是
-  ptrace。`magisk --post-fs-data`（`zygisk=1`、`bootloop=0`）把 magisk
-  二进制 magic-mount 成 `/system/lib64/libzygisk.so`；
+- **Zygisk（内置，会话内可用，已实测）**：注入走 ART **native bridge**，
+  不是 ptrace。`magisk --post-fs-data`（`zygisk=1`、`bootloop=0`）把
+  magisk 二进制 magic-mount 成 `/system/lib64/libzygisk.so`；
   `magisk resetprop ro.dalvik.vm.native.bridge libzygisk.so`；重启 zygote
   后 app 进程 `ZYGISK_ENABLED=1`，App 主页显示 **Zygisk 启用**。
   脚本：`scripts/device/magisk-zygisk.sh`。
-  注意：prop 与 daemon 都是运行期状态，软重启/重启后消失，需要重新激活
-  并重跑该脚本；要跨软重启只能走 boot-patched Magisk 或 KSU 内核模块。
+- **Zygisk Next（替代内置，已实测）**：`zygisksu` 1.5.3 + `zygisk_lsposed`。
+  需关闭内置（DB `zygisk=0`、`resetprop ro.dalvik.vm.native.bridge 0`）；
+  模块先落在 `/data/adb/modules_update`，运行其 post-fs-data/service 脚本
+  拉起 `zn-daemon`，重启 zygote 后出现 `zn-nsdaemon-zygote` 与
+  `zn-zygisk-companion64 zygisk_lsposed`，说明注入成功。
+  脚本：`scripts/device/magisk-zygisknext.sh`。
+  注意：App 主页的 "Zygisk" 指示读的是**内置** Zygisk 的环境变量，
+  Zygisk Next 正常工作时它仍显示"禁用"。
+- 持久性：上述 prop/daemon 都是运行期状态，软重启/重启后消失；要跨软重启
+  只能走 boot-patched Magisk（需解锁 BL）或 KSU 内核模块。
 - 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；
   因此 `su` 必须来自 magic-mount 的 PATH 目录或 `/debug_ramdisk/magisk`。
 - 关键修复：`cred->securebits`（cred+36）默认 `0x2f` 含 `SECBIT_NOROOT`；
