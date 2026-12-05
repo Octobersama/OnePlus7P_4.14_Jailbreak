@@ -33,7 +33,7 @@ ABI:    arm64-v8a
 | 任意内核 R/W | **可用**（毫秒级窗口；写后立即还原并校验） |
 | 应用级 root | **可用**：`run-root -r <package>` 给指定应用进程 root（测试期 `permissive`） |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
-| KernelSU | **未开始**：本机为非 GKI 4.14（`MODULE_SIG_FORCE=y`、`MODVERSIONS=y`、无 `KPROBES`），LKM 路径不可行，需源码级集成 + 刷机决策 |
+| KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
 | 持久化 | 无：root 只存在于注入进程，重启即恢复 |
 
 完整链路、偏移表、验证证据与死路清单见 [docs/root-chain-summary.md](docs/root-chain-summary.md)；

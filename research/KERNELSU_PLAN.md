@@ -1,0 +1,132 @@
+# KernelSU 接入计划（OnePlus 7 Pro / 4.14.190 非 GKI）
+
+状态：调研完成，待用户决策。目标：在本机取得**持久化** KernelSU
+（开机可用 `su`，SELinux `Enforcing`）。
+
+## 事实与约束
+
+### KernelSU 支持矩阵（2025–2026）
+
+| 方案 | 适用内核 | 本机可用 |
+|---|---|---|
+| KernelSU 官方 v1.0+ | 仅 GKI（5.10+），LKM late-load | 否：本机非 GKI |
+| KernelSU v0.9.5（最后支持非 GKI 的官方版本） | 4.14+，kprobe 或 manual hooks | 理论可用（需源码级集成） |
+| KernelSU-Next `legacy` 分支 | 4.14+（含更早 backport），manual hooks | **首选**：维护中，文档明确支持 4.14 |
+| 任何 LKM 形式 | GKI 2.0 + 可加载模块 | 否（见下） |
+
+- 官方非 GKI 指南：<https://kernelsu.org/guide/how-to-integrate-for-non-gki.html>
+  （v1.0 起归档，最后支持 v0.9.5；4.17 之前没有 `do_faccessat`，需按指南改 hook 位置）。
+- KernelSU-Next 非 GKI 指南：
+  <https://kernelsu-next.github.io/webpage/pages/how-to-integrate-for-non-gki.html>
+  （`CONFIG_KSU=y` + 5 个文件的手动 hook：`fs/exec.c`、`fs/open.c`、
+  `fs/read_write.c`、`fs/stat.c`、`kernel/reboot.c`；kprobe 是可选加速路径）。
+
+### 本机硬约束（已核实）
+
+```text
+内核:   4.14.190-perf+（非 GKI，clang 10.0.7，2022-06-17）
+配置:   CONFIG_MODULES=y, CONFIG_MODULE_SIG=y, CONFIG_MODULE_SIG_FORCE=y,
+        CONFIG_MODVERSIONS=y, CONFIG_KPROBES 未启用, CONFIG_STATIC_USERMODEHELPER=y
+启动:   bootloader locked, verifiedbootstate=green, verity enforcing
+```
+
+- **LKM 不可行**：非 GKI 且 `MODULE_SIG_FORCE=y`（未签名模块一律拒绝）；
+  即便绕过签名，`MODVERSIONS=y` 要求与原始构建完全一致的符号 CRC，实际需要
+  原始构建树；且本机**没有 KPROBES**，kprobe 型 hook 也不可用。
+- **运行期二进制 patch 不可行**：KSU 驱动含 syscall hook、SELinux 集成、
+  proc/ioctl 协议，二进制级“注入”等于重写整个驱动；且无法持久化。
+- **持久化只能走 boot 镜像**：KSU 必须是内核内建（`CONFIG_KSU=y`），
+  这要求重新编译内核并替换 `boot` 分区。
+
+### 源码与构建物
+
+- 源码：`OnePlusOSS/android_kernel_oneplus_sm8150`，
+  分支 **`oneplus/SM8150_R_10.0`**（Makefile `4.14.190`，已核对）。
+  - 参考：`sm8150_s_12.1_op7pro` 分支是 4.14.180（ColorOS 12.1 移植），
+    不作为本机基线；`Q_10.0` 是 4.14.117。
+- 配置：`docs/kernel/config-4.14.190.txt`（来自设备 `/proc/config.gz`，
+  6162 行），可直接作为 `.config` 的底稿。
+- stock boot.img：`artifacts/bootdump/boot.img`（来自 OTA 提取；
+  kernel=0x8000、ramdisk=0x1000000、page=4096），可作为打包参数与回滚备份。
+
+## 路径对比
+
+| 路径 | 可行性 | 前置 | 主要风险 |
+|---|---|---|---|
+| **A. 解锁 + 源码集成 + 刷 boot** | **可行（唯一持久化方案）** | OEM 解锁开关、fastboot、源码树、clang 10 | 数据清空、orange state、Widevine L1→L3、后续 OTA 需手刷 |
+| B. 运行期 LKM | 不可行 | GKI 5.10+、可加载模块 | — |
+| C. 运行期二进制 patch 注入 KSU | 不可行（工程量/无持久化） | 完整 KSU 协议二进制化 | 系统稳定性 |
+| D. 不解锁：用户态 su 守护（非 KSU） | 可行（会话级） | 现有临时 root | 重启失效、SELinux 域问题、应用兼容性有限 |
+
+## 路径 A：构建与刷入步骤
+
+1. **备份与准备**
+   - 备份 `artifacts/bootdump/boot.img`（stock）；备份用户数据（解锁会清空）。
+2. **解锁 bootloader**（GM1910 支持；T-Mobile GM1915 需运营商 token）
+   ```sh
+   # 开发者选项：打开 OEM unlocking + USB debugging
+   adb reboot bootloader
+   fastboot devices
+   fastboot oem unlock        # 按音量键确认，清空数据
+   ```
+3. **取源码**
+   ```sh
+   git clone https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150
+   cd android_kernel_oneplus_sm8150
+   git checkout oneplus/SM8150_R_10.0
+   ```
+4. **集成 KernelSU-Next（legacy，manual hooks）**
+   ```sh
+   curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -s legacy
+   ```
+   - 在 defconfig 中置 `CONFIG_KSU=y`；保持 `CONFIG_KPROBES` 关闭，走 manual hooks。
+   - 按 4.14 源码实际签名适配 5 个 hook 文件（指南为参考补丁，需逐处核对）。
+5. **用设备配置编译**
+   ```sh
+   cp ../docs/kernel/config-4.14.190.txt .config
+   make ARCH=arm64 olddefconfig
+   make ARCH=arm64 CC=clang ... Image.gz-dtb   # clang 10.0.7（与 stock 一致）
+   ```
+6. **打包 boot.img**
+   - 用 stock boot.img 的参数（page=4096、kernel 0x8000、ramdisk 0x1000000、
+     cmdline 原样）打包；`tooling/unpack_bootimg.py` 可复用参数。
+7. **刷入**
+   ```sh
+   fastboot flash boot new-boot.img
+   # 若 AVB 校验 boot：先 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
+   ```
+8. **验证**
+   - 安装 KernelSU-Next Manager APK；`su -c id` 应为 `uid=0`；`getenforce` = `Enforcing`；
+     模块安装/卸载正常；重启后仍可用。
+
+## 风险与回滚
+
+- 解锁清空数据（官方要求），保修状态变化；`verifiedbootstate` 变 orange。
+- Widevine 可能从 L1 降到 L3（流媒体清晰度）。
+- 自编译内核与 stock 的差异（编译器/配置）可能引入驱动回归；先只加
+  `CONFIG_KSU=y` 与 hook，不改其他配置。
+- 回滚：解锁状态下 `fastboot flash boot artifacts/bootdump/boot.img`；
+  保留原始 vbmeta。
+
+## 待决策
+
+1. 是否接受解锁 bootloader（数据清空）？这是 KSU 持久化的**硬前置**。
+2. KSU 发行版：**KernelSU-Next legacy**（维护中）还是官方 v0.9.5？
+3. 若暂不解锁：是否要我先做**路径 D**（现有临时 root + 用户态 su 守护），
+   作为会话级替代？
+
+## 参考项目
+
+- [tiann/KernelSU](https://github.com/tiann/KernelSU)（v0.9.5 非 GKI 指南）
+- [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)（legacy 分支）
+- [OnePlusOSS/android_kernel_oneplus_sm8150](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150)
+- [Nothing3_6.6.127_Jailbreak](https://github.com/Octobersama/Nothing3_6.6.127_Jailbreak)
+  （runner/打包模式参考，GKI 场景）
+- [jingmatrix/pixel-ksu-root](https://github.com/jingmatrix/pixel-ksu-root)（late-load 参考）
+
+## 验证记录（本计划）
+
+- 分支核对：`oneplus/SM8150_R_10.0` → Makefile `4.14.190`；
+  `sm8150_s_12.1_op7pro` → `4.14.180`；`Q_10.0` → `4.14.117`。
+- 设备配置：`/proc/config.gz` 已拉取并核对（见事实节）。
+- boot.img 参数：`artifacts/bootdump/boot.img`（file 输出）。
