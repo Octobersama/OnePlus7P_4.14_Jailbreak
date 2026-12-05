@@ -487,3 +487,18 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
 - 此前反复 `kill zygote` 会让 `lspd` 随旧 `system_server` 崩溃且不再自动
   重启（manager 显示"未安装"）；重走一次干净激活即可。
 - 注意：zygote 重启后 Keyguard 会重新锁屏，UI 验证需解锁。
+
+## 2026-12-05（LSPosed 未安装的根因与修复；脚本日志）
+
+- 保存三次 `run-root.bat -m -z` 完整输出：
+  `evidence/run-root-20261205-230557.log`、`-231644.log`、`-232655.log`；
+  异常只有重启 magiskd 时的 `failed to fill whole buffer`（瞬时、无害）。
+- **LSPosed 根因**：`lspd` 通过 socket 把 manager binder 送进 system_server；
+  若新的 system_server 是在 zygisk 注入落地前 fork 的，bridge 收不到
+  （lspd 日志 `no response from bridge`），manager 显示"未安装"。
+- **修复**：`magisk-zygisk.sh` 在第一次 zygote 重启 + `--service` 后检查最新
+  lspd verbose 日志是否含 `sent service to bridge`；没有就再 `kill zygote`
+  一次，`lspd` 会 `starting new bridge` 并在新 system_server 注册。
+- 冷启动验证：`run-root -m -z` 后 manager 显示"已激活 2.2.2 (7954)"，
+  Dex 优化器"支持（已挂载）"，Enforcing 保持。
+- 说明：zygote 重启会让所有 app 重启（看起来像软重启），并重新锁屏。

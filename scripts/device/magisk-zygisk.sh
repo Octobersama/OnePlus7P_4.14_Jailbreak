@@ -28,8 +28,31 @@ while [ "$i" -lt 30 ]; do
 done
 $M --post-fs-data
 sleep 2
-$M --service
-sleep 1
 $M --zygote-restart
 sleep 1
+old_ss=$(pidof system_server)
 kill -9 $(pidof zygote) 2>/dev/null
+# wait for the new system_server, then start the service stage so lspd
+# (LSPosed) attaches to the fresh system_server instead of the dying one
+i=0
+while [ "$i" -lt 60 ]; do
+    new_ss=$(pidof system_server)
+    if [ -n "$new_ss" ] && [ "$new_ss" != "$old_ss" ]; then
+        break
+    fi
+    sleep 1
+    i=$((i + 1))
+done
+sleep 8
+$M --service
+# LSPosed starts lspd at the service stage; its bridge only reaches a
+# system_server that was forked from an already-injected zygote. If the
+# bridge did not land, one more zygote kick lets lspd re-register.
+if [ -d /data/adb/modules/zygisk_lsposed ]; then
+    sleep 8
+    logf=$(ls -t /data/adb/lspd/log/verbose_*.log 2>/dev/null | head -1)
+    if [ -z "$logf" ] || ! grep -aq "sent service to bridge" "$logf"; then
+        kill -9 $(pidof zygote) 2>/dev/null
+        sleep 10
+    fi
+fi
