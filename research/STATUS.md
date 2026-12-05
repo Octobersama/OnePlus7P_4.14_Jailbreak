@@ -292,3 +292,10 @@ select 栈 fops 表，已在 OnePlus 7 Pro（4.14.190-perf+，SELinux Enforcing 
 `adb push preload.so /data/local/tmp/`；`LD_PRELOAD=./preload.so id`。
 日志 /data/local/tmp/log_*.txt 关键行：`cred ... uid=0 euid=0`、
 `root child status=0 uid=0 euid=0`。
+
+### SELinux：Enforcing 下同样成立
+已移除 exploit 里对 `selinux_state.enforcing` 的置 0（以及 modprobe/core_pattern
+相关死路代码）：整条链路（ashmem open/set_name、configfs R/W、cred 改写、root
+子进程）在 SELinux Enforcing 下全部成功，结束后 `getenforce` 仍为 Enforcing。
+`run-root.sh`（仓库根目录）封装了 adb 推包 → 运行 → 校验 `uid=0(root)` →
+回滚清理的完整流程。

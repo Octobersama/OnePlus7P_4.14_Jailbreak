@@ -1,0 +1,13 @@
+=== preload log opened pid=10011 ts=1796375819.834 ===
+[17:16:59.847] [+] preload starting pid=10011
+
+[17:16:59.850] uid_before=2000 gid=2000 euid=2000
+
+[17:16:59.852] [+] startup context pid=10011 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[17:16:59.853] [+] startup limits pid=10011 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[17:16:59.855] [+] build config pid=10011 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[17:16:59.856] [+] p0 profile pid=10011 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+

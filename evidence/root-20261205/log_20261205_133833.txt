@@ -1,0 +1,161 @@
+=== preload log opened pid=18496 ts=1796449113.393 ===
+[13:38:33.409] [+] preload starting pid=18496
+
+[13:38:33.425] uid_before=2000 gid=2000 euid=2000
+
+[13:38:33.428] [+] startup context pid=18496 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=0
+
+[13:38:33.430] [+] startup limits pid=18496 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[13:38:33.432] [+] build config pid=18496 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[13:38:33.434] [+] p0 profile pid=18496 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[13:38:33.771] [*] perf sample ip=ffffff95e8382ed0
+
+[13:38:33.775] [*] perf sample ip=ffffff95e83804c8
+
+[13:38:33.777] [*] perf sample ip=ffffff95e828deac
+
+[13:38:33.778] [*] perf sample ip=ffffff95e828ddb4
+
+[13:38:33.780] [*] perf sample ip=ffffff95e828dea8
+
+[13:38:33.781] [*] perf sample ip=ffffff95e8381ebc
+
+[13:38:33.783] [*] perf sample ip=ffffff95e83c4c10
+
+[13:38:33.784] [*] perf sample ip=ffffff95e82fbe80
+
+[13:38:33.785] [*] perf kaslr head=32752 tail=0 samples=1987
+
+[13:38:33.787] [*] perf kaslr votes=196 slide=00000015e0200000
+
+[13:38:33.788] [+] perf-kaslr-ok pid=18496 base=ffffff95e8280000 slide=00000015e0200000
+
+[13:38:35.999] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[13:38:37.671] [*] start finding collisisons
+
+[13:38:37.675] [*] target    0000007f9493e0e0
+
+[13:38:39.482] [*]   0000006ca45bfce8
+
+[13:38:40.427] [*]   0000006ca47b8cb0
+
+[13:38:41.202] [*]   0000006ca484d158
+
+[13:38:43.818] [*]   0000006ca54dc5d0
+
+[13:38:46.071] [*]   0000006ca5f06720
+
+[13:38:46.074] [*] found 5 collisisons
+
+[13:38:48.871] [*] PERF_MM_MATCH=fffffff7b0499c00
+
+[13:38:48.881] [*] KernelSnitch child mm=fffffff7b0499c00
+
+[13:38:48.883] [*] prepare page base=fffffff7b0498000 anchor=fffffff7b0499000 leaked=fffffff7b0499c00 mode=0
+
+[13:38:48.885] [*] payload selfcheck lock1=fffffff7b0499500 lock2=fffffff7b0499500 want=fffffff7b0499500
+
+[13:38:48.891] [*] prepare reclaim close memfd leak=1407
+
+[13:38:48.893] [*] prepare reclaim sends done
+
+[13:38:48.897] [*] done
+
+[13:38:50.661] [*] holder cand ip=ffffff95e84a80a4 sp=ffffff8020e13900 x19=ffffff8020e13c80 sf=ffffff8020e13cb0
+
+[13:38:50.665] [*] holder copy ip=ffffff95e84a7db8 dst=ffffff8020e13cd8
+
+[13:38:50.666] [*] holder cand ip=ffffff95e84a7db8 sp=ffffff8020e13c30 x19=ffffff8020e13cd8 sf=ffffff8020e13cd8
+
+[13:38:50.668] [*] holder copy ip=ffffff95e84a7d70 dst=ffffff8020e13d00
+
+[13:38:50.670] [*] holder cand ip=ffffff95e84a7d70 sp=ffffff8020e13c60 x19=ffffff8020e13d00 sf=ffffff8020e13d00
+
+[13:38:50.672] [*] holder cand ip=ffffff95e84a80a8 sp=ffffff8020e13900 x19=ffffff8020e13c80 sf=ffffff8020e13cb0
+
+[13:38:50.673] [*] holder cand ip=ffffff95e84a80a8 sp=ffffff8020e13900 x19=ffffff8020e13c80 sf=ffffff8020e13cb0
+
+[13:38:50.675] [*] holder cand ip=ffffff95e84a7fd0 sp=ffffff8020e13900 x19=ffffff8020e13c80 sf=ffffff8020e13cb0
+
+[13:38:50.677] [*] holder select-stack samples=24 votes=22 sf=ffffff8020e13cb0
+
+[13:38:50.678] [*] holder park enter tid=24033 sf=ffffff8020e13cb0
+
+[13:38:50.678] [*] main route start page_base=fffffff7b0498000 fake_lock=fffffff7b04994d0 fake_w0=fffffff7b0499500 task=fffffff7b0499600 holder_fops=ffffff8020e13cb0 write_target=ffffff95ea7910a8 write_value=ffffff8020e13cb0
+
+[13:38:50.684] [*] waiter-prio-pre tid=24034 prio=20
+
+[13:38:50.786] [*] requeue_pi ret=-1 errno=35 f_wait=0
+
+[13:38:58.683] [*] wait_requeue_pi ret=-1 errno=110
+
+[13:38:58.692] [*] sigreturn arm lock=fffffff7b04994d0 w0=fffffff7b0499500 task=fffffff7b0499600 fops=ffffff8020e13cb0 target=ffffff95ea7910a8
+
+[13:38:58.699] [*] sigprobe ip=ffffff95e828a618 tid=103225244010560 abi=2 x27=ffffff8020e1bec0 sp=ffffff8020e1bbf0
+
+[13:38:58.700] [*] sigprobe ip=ffffff95e828aaec tid=103225244010560 abi=2 x27=0000000000001000 sp=ffffff8020e1bbf0
+
+[13:38:58.702] [*] sigprobe ip=ffffff95e828a2cc tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.704] [*] sigprobe ip=ffffff95e828a2d4 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.706] [*] sigprobe ip=ffffff95e828a2b8 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.707] [*] sigprobe ip=ffffff95e828a2fc tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.709] [*] sigprobe ip=ffffff95e828a2e8 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.710] [*] sigprobe ip=ffffff95e828a2ec tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.712] [*] sigprobe ip=ffffff95e828a2c0 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.713] [*] sigprobe ip=ffffff95e828a2a0 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.715] [*] sigprobe ip=ffffff95e828a2fc tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.716] [*] sigprobe ip=ffffff95e828a37c tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.718] [*] sigprobe ip=ffffff95e828a308 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.719] [*] sigprobe ip=ffffff95e828a2c4 tid=103225244010560 abi=2 x27=00000000fffffff2 sp=ffffff8020e1bbf0
+
+[13:38:58.721] [*] sigreturn overlay base=ffffff8020e1bc30 lock=ffffff8020e1bc30 w0=ffffff8020e1bc70 waiter=ffffff8020e1bd30 value=ffffff8020e13cb0 target=ffffff95ea7910a8
+
+[13:38:58.722] [*] sigreturn route done ctx_off=0 magic=46508001 size=210 calls=8 success=8 completed=8
+
+[13:38:58.724] [*] ghost disarm ret=-1 errno=110
+
+[13:38:58.729] [-] waiter-prio-post tid=24034 open errno=2
+
+[13:38:58.731] [*] sigroute done calls=8 success=8 cfi_done=0
+
+[13:38:58.733] [*] holder state=S
+
+[13:38:58.734] [*] holder wchan=do_select
+
+[13:38:58.736] [*] holder syscall=72 0x140 0x7f94236e30 0x7f94236eb0 0x7f94236f30 0x0 0x0 0x7ca3edd330 0x7f946a3318
+
+
+[13:38:58.738] [*] cfi candidate fd=4 wn=16 bootid=43464957-5249-5445-3031-3233343
+
+[13:38:58.739] [*] cfi write primitive confirmed fd=4
+
+[13:38:58.741] [*] umh enable write=4 errno=0
+
+[13:38:58.744] [*] core now: |/data/local/tmp/mp
+
+
+[13:38:58.749] [*] child dumpable=1 rl=0 errno=0
+
+[13:38:58.871] [*] root try ws=1 wc=20 status=b errno=0
+
+[13:39:00.878] [*] root proof missing errno=2
+
+[13:39:00.884] [*] cfi restore fops=8 core=5 errno=0
+
+[13:39:00.887] [!] SYSCHK(close(fd)): Bad file descriptor
+

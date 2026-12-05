@@ -1,0 +1,69 @@
+=== preload log opened pid=10283 ts=1796394436.997 ===
+[22:27:17.011] [+] preload starting pid=10283
+
+[22:27:17.012] uid_before=2000 gid=2000 euid=2000
+
+[22:27:17.014] [+] startup context pid=10283 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[22:27:17.016] [+] startup limits pid=10283 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[22:27:17.017] [+] build config pid=10283 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[22:27:17.019] [+] p0 profile pid=10283 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[22:27:17.118] [*] perf sample ip=ffffff957d582ed0
+
+[22:27:17.121] [*] perf sample ip=ffffff957d57c480
+
+[22:27:17.123] [*] perf sample ip=ffffff957d57c50c
+
+[22:27:17.125] [*] perf sample ip=ffffff957d483cd4
+
+[22:27:17.128] [*] perf sample ip=ffffff957d581ea8
+
+[22:27:17.129] [*] perf sample ip=ffffff957d581964
+
+[22:27:17.131] [*] perf sample ip=ffffff957d57e648
+
+[22:27:17.132] [*] perf sample ip=ffffff957d483cd4
+
+[22:27:17.134] [*] perf kaslr head=32752 tail=0 samples=2047
+
+[22:27:17.135] [*] perf kaslr votes=539 slide=0000001575400000
+
+[22:27:17.137] [+] perf-kaslr-ok pid=10283 base=ffffff957d480000 slide=0000001575400000
+
+[22:27:19.353] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[22:27:20.971] [*] start finding collisisons
+
+[22:27:20.975] [*] target    00000075d06880e0
+
+[22:27:21.928] [*]   00000054bc68a088
+
+[22:27:23.027] [*]   00000054bc98c898
+
+[22:27:24.318] [*]   00000054bcdc9a80
+
+[22:27:27.261] [*]   00000054bdcb21c8
+
+[22:27:29.565] [*]   00000054be78c898
+
+[22:27:29.569] [*] found 5 collisisons
+
+[22:27:32.294] [*] PERF_MM_MATCH=ffffffe392a35780
+
+[22:27:32.303] [*] KernelSnitch child mm=ffffffe392a35780
+
+[22:27:32.306] [*] prepare page base=ffffffe392a30000 anchor=ffffffe392a35000 leaked=ffffffe392a35780 mode=0
+
+[22:27:32.308] [*] payload selfcheck lock1=ffffffe392a35500 lock2=ffffffe392a35500 want=ffffffe392a35500
+
+[22:27:32.314] [*] prepare reclaim close memfd leak=1407
+
+[22:27:32.316] [*] prepare reclaim sends done
+
+[22:27:32.320] [*] done
+
+[22:27:39.071] [!] holder start timeout
+

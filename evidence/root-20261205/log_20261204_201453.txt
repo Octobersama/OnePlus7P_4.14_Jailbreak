@@ -1,0 +1,75 @@
+=== preload log opened pid=10293 ts=1796386493.145 ===
+[20:14:53.155] [+] preload starting pid=10293
+
+[20:14:53.157] uid_before=2000 gid=2000 euid=2000
+
+[20:14:53.159] [+] startup context pid=10293 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[20:14:53.163] [+] startup limits pid=10293 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[20:14:53.166] [+] build config pid=10293 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[20:14:53.168] [+] p0 profile pid=10293 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[20:14:53.267] [*] perf sample ip=ffffff9ec3982ed0
+
+[20:14:53.271] [*] perf sample ip=ffffff9ec397c41c
+
+[20:14:53.273] [*] perf sample ip=ffffff9ec3981b80
+
+[20:14:53.275] [*] perf sample ip=ffffff9ec3883cd4
+
+[20:14:53.276] [*] perf sample ip=ffffff9ec3981ec8
+
+[20:14:53.278] [*] perf sample ip=ffffff9ec397c3e0
+
+[20:14:53.280] [*] perf sample ip=ffffff9ec398197c
+
+[20:14:53.281] [*] perf sample ip=ffffff9ec39805d8
+
+[20:14:53.283] [*] perf kaslr head=32752 tail=0 samples=2043
+
+[20:14:53.284] [*] perf kaslr votes=674 slide=0000001ebb800000
+
+[20:14:53.285] [+] perf-kaslr-ok pid=10293 base=ffffff9ec3880000 slide=0000001ebb800000
+
+[20:14:55.500] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[20:14:57.124] [*] start finding collisisons
+
+[20:14:57.128] [*] target    00000078935f70e0
+
+[20:14:57.995] [*]   00000065a2ba9998
+
+[20:14:59.210] [*]   00000065a2f6d7b8
+
+[20:14:59.863] [*]   00000065a2f9d938
+
+[20:15:01.617] [*]   00000065a3703468
+
+[20:15:04.318] [*]   00000065a4459f18
+
+[20:15:04.321] [*] found 5 collisisons
+
+[20:15:07.072] [*] PERF_MM_MATCH=ffffffef8f511c00
+
+[20:15:07.083] [*] KernelSnitch child mm=ffffffef8f511c00
+
+[20:15:07.085] [*] prepare page base=ffffffef8f510000 leaked=ffffffef8f511c00 mode=0
+
+[20:15:07.091] [*] prepare reclaim close memfd leak=1407
+
+[20:15:07.094] [*] prepare reclaim sends done
+
+[20:15:07.098] [*] done
+
+[20:15:08.456] [*] main route start page_base=ffffffef8f510000 fake_lock=ffffffef8f5104d0 fake_w0=ffffffef8f5113a0 task=ffffffef8f512380 write_target=ffffff9ec5d910a8 write_value=ffffffef8f510180
+
+[20:15:08.563] [*] requeue_pi ret=-1 errno=35 f_wait=0
+
+[20:15:16.462] [*] wait_requeue_pi ret=-1 errno=110
+
+[20:15:16.471] [*] sigreturn arm lock=ffffffef8f5104d0 w0=ffffffef8f5113a0 task=ffffffef8f512380 fops=ffffffef8f510180 target=ffffff9ec5d910a8
+
+[20:15:16.473] [*] sigframe uc=0x75a2b309a0 base=0x75a2b30b70 off=0 magic=46508001 k_b8=0x75a2b30a58 m_b8=00000000 k_1d0=0x75a2b30b70 m_1d0=46508001
+

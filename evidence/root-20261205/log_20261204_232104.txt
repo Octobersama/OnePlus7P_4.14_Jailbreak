@@ -1,0 +1,95 @@
+=== preload log opened pid=10392 ts=1796397664.545 ===
+[23:21:04.560] [+] preload starting pid=10392
+
+[23:21:04.562] uid_before=2000 gid=2000 euid=2000
+
+[23:21:04.565] [+] startup context pid=10392 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[23:21:04.568] [+] startup limits pid=10392 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[23:21:04.570] [+] build config pid=10392 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[23:21:04.571] [+] p0 profile pid=10392 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[23:21:04.672] [*] perf sample ip=ffffff920e982ed0
+
+[23:21:04.676] [*] perf sample ip=ffffff920e883cd4
+
+[23:21:04.678] [*] perf sample ip=ffffff920e883cd4
+
+[23:21:04.680] [*] perf sample ip=ffffff920e883cd4
+
+[23:21:04.681] [*] perf sample ip=ffffff920e97e698
+
+[23:21:04.683] [*] perf sample ip=ffffff920e97c3fc
+
+[23:21:04.684] [*] perf sample ip=ffffff920e981ea8
+
+[23:21:04.686] [*] perf sample ip=ffffff920e883cd4
+
+[23:21:04.688] [*] perf kaslr head=32752 tail=0 samples=2047
+
+[23:21:04.689] [*] perf kaslr votes=672 slide=0000001206800000
+
+[23:21:04.691] [+] perf-kaslr-ok pid=10392 base=ffffff920e880000 slide=0000001206800000
+
+[23:21:06.940] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[23:21:08.519] [*] start finding collisisons
+
+[23:21:08.523] [*] target    00000079d616b0e0
+
+[23:21:09.607] [*]   00000066e5850450
+
+[23:21:10.842] [*]   00000066e5bd0050
+
+[23:21:11.635] [*]   00000066e5c71558
+
+[23:21:14.967] [*]   00000066e6d78d90
+
+[23:21:16.000] [*]   00000066e6fabf28
+
+[23:21:16.003] [*] found 5 collisisons
+
+[23:21:18.925] [*] PERF_MM_MATCH=ffffffca8fbc9880
+
+[23:21:18.936] [*] KernelSnitch child mm=ffffffca8fbc9880
+
+[23:21:18.939] [*] prepare page base=ffffffca8fbc8000 anchor=ffffffca8fbc9000 leaked=ffffffca8fbc9880 mode=0
+
+[23:21:18.941] [*] payload selfcheck lock1=ffffffca8fbc9500 lock2=ffffffca8fbc9500 want=ffffffca8fbc9500
+
+[23:21:18.947] [*] prepare reclaim close memfd leak=1407
+
+[23:21:18.949] [*] prepare reclaim sends done
+
+[23:21:18.953] [*] done
+
+[23:21:20.535] [*] holder copy ip=ffffff920eaa7d80 dst=ffffff801e1abd00
+
+[23:21:20.539] [*] holder cand ip=ffffff920eaa7d80 sp=ffffff801e1abc30 x19=ffffff801e1abd00 sf=ffffff801e1abd00
+
+[23:21:20.541] [*] holder cand ip=ffffff920eaa7fc0 sp=ffffff801e1ab900 x19=ffffff801e1abc80 sf=ffffff801e1abcb0
+
+[23:21:20.543] [*] holder cand ip=ffffff920eaa855c sp=ffffff801e1abc30 x19=ffffff801e1abd00 sf=ffffff801e1abd30
+
+[23:21:20.544] [*] holder cand ip=ffffff920eaa80a4 sp=ffffff801e1ab900 x19=ffffff801e1abc80 sf=ffffff801e1abcb0
+
+[23:21:20.546] [*] holder cand ip=ffffff920eaa7d48 sp=ffffff801e1abc60 x19=0000000000000000 sf=ffffff801e1abcb0
+
+[23:21:20.547] [*] holder copy ip=ffffff920eaa7dc0 dst=ffffff801e1abcb0
+
+[23:21:20.549] [*] holder cand ip=ffffff920eaa7dc0 sp=ffffff801e1abc30 x19=ffffff801e1abcb0 sf=ffffff801e1abcb0
+
+[23:21:20.550] [*] holder copy ip=ffffff920eaa7e3c dst=ffffff801e1abd00
+
+[23:21:20.552] [*] holder copy ip=ffffff920eaa7df8 dst=ffffff801e1abcd8
+
+[23:21:20.553] [*] holder copy ip=ffffff920eaa7e30 dst=ffffff801e1abcb0
+
+[23:21:20.555] [*] holder select-stack samples=22 votes=15 sf=ffffff801e1abcb0
+
+[23:21:20.556] [*] holder park enter tid=15929 sf=ffffff801e1abcb0
+
+[23:21:20.557] [*] holder only, exiting
+

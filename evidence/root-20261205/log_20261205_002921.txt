@@ -1,0 +1,73 @@
+=== preload log opened pid=4478 ts=1796401761.205 ===
+[00:29:21.216] [+] preload starting pid=4478
+
+[00:29:21.230] uid_before=2000 gid=2000 euid=2000
+
+[00:29:21.232] [+] startup context pid=4478 uid=2000 euid=2000 gid=2000 egid=2000 attr=u:r:shell:s0 enforce=1
+
+[00:29:21.235] [+] startup limits pid=4478 NoNewPrivs=0 Seccomp=0 Seccomp_filters=?
+
+[00:29:21.236] [+] build config pid=4478 label=oneplus_guacamole_4.14.190 slide=pselect main=pselect
+
+[00:29:21.240] [+] p0 profile pid=4478 phys_offset=0000000080000000 kernel_phys_load=0000000088080000 delta=0000000008080000 slide_logger=ffffff800a412c90 bootid_data=ffffff800a6eaf68 init_task=ffffff800a41d080 root_tg=ffffff800a637f80 sysctl_bootid=ffffff800a6eaf68
+
+[00:29:21.345] [*] perf sample ip=ffffff8a71f82ed0
+
+[00:29:21.348] [*] perf sample ip=ffffff8a71f7e620
+
+[00:29:21.350] [*] perf sample ip=ffffff8a71f7e658
+
+[00:29:21.352] [*] perf sample ip=ffffff8a71e83cd4
+
+[00:29:21.359] [*] perf sample ip=ffffff8a71e83cd4
+
+[00:29:21.362] [*] perf sample ip=ffffff8a71f7d1c4
+
+[00:29:21.363] [*] perf sample ip=ffffff8a71f7e5e4
+
+[00:29:21.365] [*] perf sample ip=ffffff8a71f7c514
+
+[00:29:21.367] [*] perf kaslr head=32752 tail=0 samples=2047
+
+[00:29:21.368] [*] perf kaslr votes=565 slide=0000000a69e00000
+
+[00:29:21.370] [+] perf-kaslr-ok pid=4478 base=ffffff8a71e80000 slide=0000000a69e00000
+
+[00:29:23.631] [*] parameters cpu (16) mm_struct sz (380) mm slab order (3) thread cnt (8) collisions (6) mte disabled
+
+[00:29:25.286] [*] start finding collisisons
+
+[00:29:25.289] [*] target    000000741fc400e0
+
+[00:29:26.390] [*]   000000553dcf6a20
+
+[00:29:27.296] [*]   000000553df4ccd0
+
+[00:29:27.861] [*]   000000553df5bd48
+
+[00:29:29.694] [*]   000000553e726ba0
+
+[00:29:32.227] [*]   000000553f38ded8
+
+[00:29:32.230] [*] found 5 collisisons
+
+[00:29:35.358] [*] PERF_MM_MATCH=ffffffdcc808ad80
+
+[00:29:35.370] [*] KernelSnitch child mm=ffffffdcc808ad80
+
+[00:29:35.372] [*] prepare page base=ffffffdcc8088000 anchor=ffffffdcc808a000 leaked=ffffffdcc808ad80 mode=0
+
+[00:29:35.373] [*] payload selfcheck lock1=ffffffdcc808a500 lock2=ffffffdcc808a500 want=ffffffdcc808a500
+
+[00:29:35.380] [*] prepare reclaim close memfd leak=1407
+
+[00:29:35.382] [*] prepare reclaim sends done
+
+[00:29:35.386] [*] done
+
+[00:29:36.915] [*] holder cand ip=ffffff8a720a8140 sp=ffffff80230e3900 x19=ffffff80230e3c80 sf=ffffff80230e3cb0
+
+[00:29:36.921] [*] holder select-stack samples=1 votes=1 sf=0000000000000000
+
+[00:29:36.923] [!] holder could not locate select stack
+
