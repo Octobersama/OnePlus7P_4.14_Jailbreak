@@ -35,7 +35,8 @@ ABI:    arm64-v8a
 | Magisk 会话级 root | **可用**：`run-root -m`（tmpfs + magiskd，`permissive`）；`/debug_ramdisk/magisk su -c '<cmd>'` |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
 | KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
-| 持久化 | 无：root 只存在于注入进程，重启即恢复 |
+| 生命周期 | 会话级（**预期设计**）：重启清除，不留持久痕迹 |
+| Enforcing 目标 | root 完成后保持 `Enforcing`：自 root 模式已满足；`-r`/`-m` 仍为会话 permissive（差距与实验见 root-chain-summary） |
 
 完整链路、偏移表、验证证据与死路清单见 [docs/root-chain-summary.md](docs/root-chain-summary.md)；
 实验过程记录见 [research/STATUS.md](research/STATUS.md)。

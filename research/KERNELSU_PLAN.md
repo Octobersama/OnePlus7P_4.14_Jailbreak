@@ -123,6 +123,12 @@
   `SECBIT_NOROOT`），root exec 后的子进程 `CapEff=0`，DAC 全 EACCES；
   利用中补写 0 后 `CapEff=ffffffffffffffff`。Magisk 的 `su` 能工作
   依赖这条修复。
+- **Enforcing 目标**：root 完成后保持 `Enforcing`（root 过程中允许临时
+  宽容）。自 root 模式已满足；`-r`/`-m` 目前仍是会话 permissive。已做
+  `LSPRIV_SID_FROM_PID=1` 实验：借 init 的 SID（实测 `osid=1 sid=69`）
+  并把 enforcing 写回 1（成功），但 stock 策略不许 init 域 exec
+  `/system/bin/sh`（root child status=c800）。下一步是
+  `magiskpolicy --live`（旧版 Magisk 策略）或 KSU 内核 hook。
 
 ## 未来目标：自编译 KSU 驱动模块（非 GKI LKM，仅会话级）
 

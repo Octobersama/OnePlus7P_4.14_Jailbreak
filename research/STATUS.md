@@ -392,3 +392,18 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   `MODVERSIONS` CRC（复现构建或 patch `check_version`）、无
   `KPROBES`/`FUNCTION_TRACER` 下的 hook（syscall 表 patch）与逐内核匹配。
   记录于 `research/KERNELSU_PLAN.md`，不做当前交付。
+
+## 2026-12-05（Enforcing 目标与 SID 借用实验）
+
+- 用户澄清：**重启清除 root 是预期设计**，不是缺陷；**root 完成后保持
+  SELinux Enforcing 是目标之一**（root 过程中允许临时宽容）。
+- 新增 `LSPRIV_SID_FROM_PID=<pid>`：root 阶段临时 permissive → 把该进程
+  （实测 pid 1 / init）的 `task_security_struct` 的 `{osid,sid}` 复制到
+  当前 cred 与 real_cred → 还原 fops → 写回 `enforcing=1`。
+- 实测：`sid copy src=1 pair=1/69`、`sid copy cred=... w=8 r=8 osid=1
+  sid=69`、`sid copy restore enforcing ret=1`；最终 Enforcing。
+- **但** stock 策略下 init 域不允许 exec `/system/bin/sh`：
+  `root child status=c800`（子进程 `_exit(200)`，exec 被拒）。因此单靠
+  借 SID 得不到可用的 Enforcing root 会话。
+- 下一步：`magiskpolicy --live`（旧版 Magisk 的策略加载）或 KSU 内核
+  hook，才能让 root 域 exec shell 并在 Enforcing 下工作。

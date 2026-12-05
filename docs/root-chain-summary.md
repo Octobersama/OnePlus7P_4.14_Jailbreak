@@ -89,6 +89,10 @@
   已彻底移除该写法。）
 - 读路径加速的 fast path 只安全的前提：仅一个线程使用该 fd；configfs mutex 的
   owner/wait_lock 必须清零（否则 `__mutex_lock` 在 0x0101… 上 fault）。
+- 把 `cred->security` 的 SID（blob+4）改为 1（kernel）会让进程立即死亡；
+  同型实验还伴随一次 `rt_mutex_adjust_prio_chain` panic
+  （`evidence/ramoops-race-20261205.txt`）。不做 SID 改写，会话 root 走
+  permissive。
 
 ## 工具与用法
 
@@ -98,7 +102,7 @@
     `resolve-activity` + `am start`），同时 `LSPRIV_PERMISSIVE=1`；
   - `-m`：启动 Magisk 守护（会话级，见下节）；
   - 结束时清理 `/data/local/tmp` 下的 payload 与 `log_*.txt`。
-- 环境变量：`LSPRIV_TARGET_PID`、`LSPRIV_PERMISSIVE`；
+- 环境变量：`LSPRIV_TARGET_PID`、`LSPRIV_PERMISSIVE`、`LSPRIV_SID_FROM_PID`；
   `LSPRIV_WTEST_BOOTID` 仅为手工诊断（不要使用，会破坏 boot_id）。
 - 构建：`make -C research/cve-2026-43499/attempt/exploit NDK=<ndk>`。
 - 日志：`/data/local/tmp/log_*.txt`（关键行：`cred ... ok=1`、`uid=0(root)`）。
@@ -125,7 +129,7 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的
 - 策略：`/data/adb/magisk.db` 预置 `root_access=3` 与
   `policies(uid=2000, policy=2)`（DENY=0 / QUERY=1 / ALLOW=2），
   否则 ADB shell 的 `su` 被拒；`scripts/device/magisk-seed.sh` 负责。
-- 安全状态：daemon 以 **permissive** 运行（与 `-r` 同）；重启恢复 Enforcing，
+- 安全状态：daemon 以 **permissive** 运行（与 `-r` 同，Enforcing 目标差距见下文）；重启恢复 Enforcing，
   tmpfs 挂载与 daemon 一并消失。
 - 实测：`/debug_ramdisk/magisk -v` → `31.1:MAGISK:R`；
   `su -c id` → `uid=0(root)`；`ps` 可见 `magiskd`。
@@ -135,10 +139,18 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的
 
 ## 局限与风险
 
-- 会话级临时 root；`su` 仅在 `/data/local/tmp` 且会话有效；重启即恢复。
+- **会话级 root 是预期设计**：重启即清除，不留持久痕迹；这不是缺陷。
+- **目标：root 完成后保持 SELinux `Enforcing`**。自 root 模式已满足；
+  `-r` / `-m` 目前是会话期 permissive（root 过程中允许临时宽容，但结束后
+  应恢复 Enforcing）。
+- **Enforcing 交接实验**：`LSPRIV_SID_FROM_PID=1` 把 init 的 SELinux SID
+  （实测 `osid=1 sid=69`）借给当前进程，并在 fops 还原后把
+  `enforcing` 写回 1（实测恢复成功）。但 stock 策略下 init 域不允许
+  exec `/system/bin/sh`（`root child status=c800`），单借 SID 不足以得到
+  可用的 Enforcing root 会话；还需要 magisk 类策略
+  （`magiskpolicy --live`）或内核级 hook（KSU）。
 - 换 fops 的毫秒窗口内，系统 ashmem 打开会走 holder 表（表已补齐 ashmem 语义，
   但 read/write 槽仍是 configfs 原语）。
-- `-r` / `-m` 模式会临时 permissive；测完请重启。
 - 本设备 `ro.boot.flash.locked=1`、verifiedbootstate=green、verity enforcing；
   `/proc/config.gz` 可读（36731 字节），可用于确认内核配置。
 
