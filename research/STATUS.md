@@ -303,3 +303,31 @@ select 栈 fops 表，已在 OnePlus 7 Pro（4.14.190-perf+，SELinux Enforcing 
 子进程）在 SELinux Enforcing 下全部成功，结束后 `getenforce` 仍为 Enforcing。
 `run-root.sh`（仓库根目录）封装了 adb 推包 → 运行 → 校验 `uid=0(root)` →
 回滚清理的完整流程。
+
+## 2026-12-05（后遗症修复：利用后系统级崩溃）
+
+### 现象
+利用跑完后大量应用崩溃：`CursorWindowAllocationException: Could not allocate
+CursorWindow ... due to error -19`（Photos/YouTube/Messages/GMS 等），SELinux 仍
+Enforcing；干净启动时 crash buffer 为 0，可复现。
+
+### 根因（两个，均已修复）
+1. **swap 窗口**：route 把 `ashmem_misc.fops` 换成 holder 表后要过数秒才还原，而
+   表里 `.mmap` 槽为 0。窗口期内任何进程 `open("/dev/ashmem")` 后 `mmap` 都会得到
+   `-ENODEV(-19)` → CursorWindow 分配失败 → 应用崩溃。
+2. **boot_id 被写坏**：旧 write oracle 把 16 字节 marker 写进内核 boot_id 缓冲，
+   `/proc/sys/kernel/random/boot_id` 变成垃圾且持续到重启；依赖 per-boot 名
+   （如 `/dev/ashmem<boot_id>`）的组件失配。
+
+### 修复
+- holder fops 表补 `mmap@0x58=ashmem_mmap`、`release@0x70=ashmem_release`，
+  窗口期内系统进程使用 ashmem 也保持正常。
+- probe 改为**无全局副作用**：读 `ashmem_misc.fops` 应等于 holder 表地址（证明
+  fake fd 可用）；随后立刻把真实 `ashmem_fops` 写回并读回校验（写+读一次完成），
+  swap 窗口缩到毫秒级；不再触碰 boot_id。
+- `LSPRIV_WTEST_BOOTID` 仅保留为手工诊断开关，runner 不再使用。
+
+### 验证（修复后）
+- boot_id 保持有效 UUID；`logcat -b crash` 0 条 FATAL；
+- `/dev/ashmem<boot_id>` open+SET_SIZE+mmap 全部成功；Settings 正常启动；
+- `uid=0 euid=0`、root 子进程、SELinux Enforcing 均不变。
