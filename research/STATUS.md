@@ -331,3 +331,20 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
 - boot_id 保持有效 UUID；`logcat -b crash` 0 条 FATAL；
 - `/dev/ashmem<boot_id>` open+SET_SIZE+mmap 全部成功；Settings 正常启动；
 - `uid=0 euid=0`、root 子进程、SELinux Enforcing 均不变。
+
+## 2026-12-05（应用级临时 root 与读路径加速）
+
+- **LSPRIV_TARGET_PID=<pid>**：cred 改写改为可指定目标进程（默认自身），配合
+  **LSPRIV_PERMISSIVE=1** 把 selinux enforcing 置 0。用于给第三方应用（如
+  MT 管理器 `bin.mt.plus`）做临时 root：启动应用 → 取其 pid → 以该 pid 跑
+  exploit → `ps` 显示该进程 `USER root`、`/proc/<pid>/status Uid: 0 0 0 0`。
+  应用重启即失去 root；reboot 恢复 Enforcing。
+- **读路径加速**：`configfs_read_once` 的 name-blob 由“逐零字节 ioctl”改为快速
+  路径：目标指针无 0 字节时只置零 needs_read_fill(0x40..0x43) 与 configfs
+  mutex 的 owner/wait_lock(0x20..0x2b)——`__mutex_lock` 会把 0x0101… 填充当
+  已加锁而 fault（ramoops-mt1.txt：`__mutex_lock+0xa8` @ `0x0101010101b0`），
+  必须清零。约 17 次 ioctl/读，task 遍历从 ~14s 降到 ~2s。
+- `try_cfi_stage` 成功时置 `cfi_stage_done=1` 并返回 1，不再打印
+  `sigroute cfi failed step=90`。
+- MT 管理器启动需 `pm enable bin.mt.plus`，并 `am start -n bin.mt.plus/.MainLightIcon`
+  （`resolve-activity` 的默认组件）。
