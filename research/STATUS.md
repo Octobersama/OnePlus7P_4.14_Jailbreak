@@ -348,3 +348,26 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   `sigroute cfi failed step=90`。
 - MT 管理器启动需 `pm enable bin.mt.plus`，并 `am start -n bin.mt.plus/.MainLightIcon`
   （`resolve-activity` 的默认组件）。
+
+## 2026-12-05（KernelSU 交接与用户态 su 守护）
+
+- **KernelSU 调研**：官方 v1.0+ 仅 GKI；本机非 GKI 4.14，需 KernelSU-Next
+  `legacy` 手动 hook（`CONFIG_KSU=y` + 5 个文件）并编译内核刷 boot；
+  LKM/运行期注入被 `MODULE_SIG_FORCE`/`MODVERSIONS`/无 `KPROBES` 排除。
+  详见 `research/KERNELSU_PLAN.md`。用户选择暂不解锁，先做用户态 su 守护。
+- **`su_daemon.c` 接入**：`LD_PRELOAD=preload.so ./su --daemon` 中 constructor
+  在守护进程内完成利用并把自身 cred 改为 root；`main()` 双 fork + `setsid`
+  脱离 adb，监听 `/data/local/tmp/temp_su.sock`；客户端 `su -c '<cmd>'`
+  转发 cwd（`chdir`）与命令，stdio 走 socket。
+- **关键修复**：`cred->securebits`（cred+36）默认 `0x2f`，含 `SECBIT_NOROOT`，
+  root exec 后子进程不再获得 caps（`CapEff=0`），0771 的 `/data/local/tmp`
+  上 `touch`/`bind` 全部 EACCES。利用中补写 `cred+36=0` 后
+  `CapEff=ffffffffffffffff`。
+- **死路**：把 `cred->security` 的 SID（blob+4）改为 1（kernel）会让进程立即
+  死亡；同型实验期间还发生一次 `rt_mutex_adjust_prio_chain` panic 与一次
+  `lpm_cpuidle_enter` 告警重启（证据 `evidence/ramoops-race-20261205.txt`）。
+  不做 SID 改写，daemon 走 permissive。
+- **实测**：`su -c 'pwd; id -u; touch t4'` → 保留客户端 cwd、`uid=0`、写入成功；
+  `/data/system` 下写测试文件成功；daemon 以 permissive 运行，重启恢复
+  Enforcing。
+- **工具**：`run-root.sh`/`run-root.bat` 增加 `-d`；`make` 同时产出 `su`。

@@ -30,3 +30,6 @@ research/perf_PoC/
 # Editor/OS noise
 .DS_Store
 *.swp
+
+# built su daemon binary
+research/cve-2026-43499/attempt/exploit/su

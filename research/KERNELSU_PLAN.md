@@ -108,12 +108,26 @@
 - 回滚：解锁状态下 `fastboot flash boot artifacts/bootdump/boot.img`；
   保留原始 vbmeta。
 
+## 决策与进展（2026-12-05）
+
+- 用户选择**暂不解锁**，先走**路径 D**：用户态 su 守护。
+- **已实现并验证**：`run-root -d` 启动 `su --daemon`（`su_daemon.c`），
+  利用在守护进程内把自身 cred 改为 root，双 fork + setsid 脱离 adb，
+  监听 `/data/local/tmp/temp_su.sock`；客户端 `su -c '<cmd>'` 转发 cwd + 命令。
+  daemon 以 `LSPRIV_PERMISSIVE=1` 运行（同 `-r`），重启恢复 Enforcing。
+  关键修复：`cred->securebits`（cred+36）默认 `0x2f` 含 `SECBIT_NOROOT`，
+  必须清零，否则 root exec 后的子进程 `CapEff=0`，DAC 操作（0771 目录
+  `touch`/`bind`）全部 EACCES。
+- **死路记录**：把 `cred->security` 的 SID 改成 1（kernel）会让进程立即死亡；
+  同型实验伴随一次 `rt_mutex_adjust_prio_chain` panic（`evidence/ramoops-race-20261205.txt`）。
+  因此不做 SID 改写，daemon 走 permissive。
+- **路径 A 仍待解锁**：若后续接受解锁（数据清空），按本文步骤用
+  KernelSU-Next legacy 源码集成并刷 boot。
+
 ## 待决策
 
-1. 是否接受解锁 bootloader（数据清空）？这是 KSU 持久化的**硬前置**。
-2. KSU 发行版：**KernelSU-Next legacy**（维护中）还是官方 v0.9.5？
-3. 若暂不解锁：是否要我先做**路径 D**（现有临时 root + 用户态 su 守护），
-   作为会话级替代？
+1. 是否在后续接受解锁 bootloader（数据清空）以落地持久化 KSU？
+2. KSU 发行版（解锁后）：**KernelSU-Next legacy**（维护中）或官方 v0.9.5。
 
 ## 参考项目
 
