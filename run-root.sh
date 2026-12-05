@@ -75,7 +75,7 @@ printf '%s\n' "$out" | grep -q 'uid=0 euid=0' || die "cred rewrite not confirmed
 
 if [ "$KEEP" = 0 ]; then
     step "cleanup"
-    "${ADB[@]}" shell "rm -f $DEV_TMP/$PAYLOAD" || true
+    "${ADB[@]}" shell "rm -f $DEV_TMP/$PAYLOAD $DEV_TMP/log_*.txt" || true
     ok "payload removed"
 fi
 
