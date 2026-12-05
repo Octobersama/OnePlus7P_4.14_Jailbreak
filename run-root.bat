@@ -125,21 +125,33 @@ if not exist "%MAGISK_BIN%" (
     echo fetch it first: tooling\fetch-magisk.sh v31.1 artifacts\magisk
     exit /b 1
 )
+set "MAGISK_STAGE=%ROOT%artifacts\magisk\stage"
+if not exist "%MAGISK_STAGE%\lib\arm64-v8a" (
+    echo FAILED: magisk stage missing: %MAGISK_STAGE%
+    echo fetch it first: tooling\fetch-magisk.sh v31.1 artifacts\magisk
+    exit /b 1
+)
 %ADB% push "%MAGISK_BIN%" "%DEV_TMP%/magisk" >nul
 if errorlevel 1 (
     echo FAILED: push magisk failed
     exit /b 1
 )
+%ADB% push "%MAGISK_STAGE%\lib\arm64-v8a" "%DEV_TMP%/magisk-libs" >nul
+%ADB% push "%MAGISK_STAGE%\assets" "%DEV_TMP%/magisk-assets" >nul
 %ADB% push "%ROOT%scripts\device\magisk-setup.sh" "%DEV_TMP%/magisk-setup.sh" >nul
 %ADB% push "%ROOT%scripts\device\magisk-seed.sh" "%DEV_TMP%/magisk-seed.sh" >nul
-echo ==^> start magisk daemon ^(tmpfs + root injection; about a minute^)
+echo ==^> activate magisk ^(tmpfs + policy + Enforcing; about a minute^)
 %ADB% shell "cd %DEV_TMP%; chmod 755 magisk magisk-setup.sh magisk-seed.sh; LSPRIV_PERMISSIVE=1 LD_PRELOAD=./%PAYLOAD_NAME% sh ./magisk-setup.sh"
 echo ==^> verify
 %ADB% shell "/debug_ramdisk/magisk -v"
-%ADB% shell "/debug_ramdisk/magisk su -c \"id\""
+%ADB% shell "/debug_ramdisk/magisk su -c \"id -u\""
 %ADB% shell "ps -A -o PID,USER,NAME 2>/dev/null | grep magiskd"
-%ADB% shell getenforce
-echo OK: magisk su ready: /debug_ramdisk/magisk su -c "id"
+%ADB% shell getenforce | findstr /c:"Enforcing" >nul
+if errorlevel 1 (
+    echo FAILED: SELinux is not Enforcing
+    exit /b 1
+)
+echo OK: magisk installed for this session; su: /debug_ramdisk/magisk su -c "id"
 exit /b 0
 
 :run_app

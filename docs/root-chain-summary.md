@@ -107,35 +107,39 @@
 - 构建：`make -C research/cve-2026-43499/attempt/exploit NDK=<ndk>`。
 - 日志：`/data/local/tmp/log_*.txt`（关键行：`cred ... ok=1`、`uid=0(root)`）。
 
-## Magisk 会话级 root（交接）
+## Magisk 会话级 root（完整环境）
 
-KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的
-`--daemon` 手动模式（无 boot 补丁，会话级）：
+KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运行时
+激活（无 boot 补丁，会话级，重启清除是预期设计）：
 
-- 机制：`get_magisk_tmp()` 要求 `/debug_ramdisk/.magisk` 存在，且
-  `/proc/self/exe` 位于该 tmpfs。启动脚本
-  `scripts/device/magisk-setup.sh` 因此：
-  1) `mount -t tmpfs magisk /debug_ramdisk`；
-  2) `mkdir -p /debug_ramdisk/.magisk/device`；
-  3) 把 magisk 二进制复制到 `/debug_ramdisk/magisk`；
-  4) 以 root（LD_PRELOAD 利用后的进程）
-     `setsid /debug_ramdisk/magisk --daemon`。
-- 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0），
-  所以 `su` 客户端也必须走 `/debug_ramdisk/magisk`。
-- 关键修复：`cred->securebits`（cred+36）默认 `0x2f`，含 `SECBIT_NOROOT`；
-  root 进程 exec 后子进程不再获得 caps（`CapEff=0`），DAC 操作
-  （0771 目录 `touch`/`bind`）全部 EACCES。利用中补写 `cred+36=0` 后
-  实测 `CapEff=ffffffffffffffff`；Magisk 的 `su` 能跑同样依赖这条修复。
-- 策略：`/data/adb/magisk.db` 预置 `root_access=3` 与
-  `policies(uid=2000, policy=2)`（DENY=0 / QUERY=1 / ALLOW=2），
-  否则 ADB shell 的 `su` 被拒；`scripts/device/magisk-seed.sh` 负责。
-- 安全状态：daemon 以 **permissive** 运行（与 `-r` 同，Enforcing 目标差距见下文）；重启恢复 Enforcing，
-  tmpfs 挂载与 daemon 一并消失。
-- 实测：`/debug_ramdisk/magisk -v` → `31.1:MAGISK:R`；
-  `su -c id` → `uid=0(root)`；`ps` 可见 `magiskd`。
-- 局限：应用仍按 PATH 找 `su`（不含 `/debug_ramdisk`），需要显式路径或
-  应用内可配置；模块（magic mount）依赖 boot 阶段，当前不可用；真正的
-  全局 `su` 仍需内核级拦截（KernelSU）。
+1. `mount -t tmpfs magisk /debug_ramdisk`，建 `.magisk/device`；
+2. magisk 二进制复制到 `/debug_ramdisk/magisk`（`get_magisk_tmp()` 要求
+   `/proc/self/exe` 在 tmpfs 内，magiskd 才会自己 fork 守护进程）；
+3. 从 APK 抽出环境文件放 `/data/magisk`（magisk/busybox/magiskboot/
+   magiskinit/magiskpolicy + util_functions.sh/boot_patch.sh/addon.d.sh）；
+4. **先加载内建策略**：`/data/magisk/magiskpolicy --live --magisk`；
+5. 启动 daemon → 此时 `setcon u:r:magisk:s0` 成功（`ps` 可见 magiskd）；
+6. `magisk --post-fs-data`：把 `/data/magisk` 装入 `/data/adb/magisk`，
+   建立 modules/post-fs-data.d/service.d，magic-mount 并把
+   `magisk`/`magiskpolicy`/`su`/`resetprop`/`supolicy` 注入 PATH 目录
+   （本机 `/system/product/bin`）；
+   - 注意：`bootloop` 计数 ≥2 会让该阶段进入 safe mode 并跳过
+     `handle_modules()`，脚本先把它重置为 0；
+7. 建 `preinit` 块设备（env_check ≥25210 要求，userdata 259:3）；
+8. 预置策略：`root_access=3`、uid 2000 与 Magisk app uid 均为 ALLOW(2)；
+9. `setenforce 1` → 完成后保持 **Enforcing**。
+
+- 实测（冷启动，`run-root -m`）：`getenforce` = `Enforcing`；
+  `magisk -v` = `31.1:MAGISK:R`；`su -c 'id -u'` = 0；`magiskd` 运行中；
+  应用层 `/system/product/bin/su` 与 daemon 同 inode，app 走 PATH 即可。
+- 应用：Magisk app 显示已安装（31.1），可管理 root 授权；模块安装
+  （`magisk --install-module`）已验证写入 `/data/adb/modules`。
+- 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；
+  因此 `su` 必须来自 magic-mount 的 PATH 目录或 `/debug_ramdisk/magisk`。
+- 关键修复：`cred->securebits`（cred+36）默认 `0x2f` 含 `SECBIT_NOROOT`；
+  root exec 后子进程 `CapEff=0`，DAC 全部 EACCES；利用中补写 0 后
+  `CapEff=ffffffffffffffff`，Magisk 的 `su` 依赖这条修复。
+- 策略值：`DENY=0 / QUERY=1 / ALLOW=2`（插 1 会等 manager 确认）。
 
 ## 局限与风险
 

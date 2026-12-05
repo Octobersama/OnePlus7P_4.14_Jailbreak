@@ -407,3 +407,26 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   借 SID 得不到可用的 Enforcing root 会话。
 - 下一步：`magiskpolicy --live`（旧版 Magisk 的策略加载）或 KSU 内核
   hook，才能让 root 域 exec shell 并在 Enforcing 下工作。
+
+## 2026-12-05（Magisk 完整环境 + Enforcing）
+
+- 目标：Magisk app 显示已安装、可管理 root 授权与模块；root 完成后
+  保持 SELinux **Enforcing**。
+- 关键发现与修复：
+  - `--post-fs-data` 的 applet 注入（`inject_magisk_bins`）只在
+    `bootloop<2` 时执行，否则 safe mode 跳过 `handle_modules()`；
+    脚本在阶段前把 `bootloop` 重置为 0。
+  - magiskd 的 `check-client` 要求客户端与 daemon 同一二进制 inode；
+    magic mount 注入到 PATH 的 `su` 指向 tmpfs 的同一文件，app 才能用。
+  - app 域要用 `/system/product/bin/su`，需要 magic mount 的
+    `system_file`/`magisk_file` 标签（先用 bind 手工注入时标签是
+    `shell_data_file`，需 chcon 修正）。
+  - `magiskpolicy --live --magisk` 必须在 daemon 启动**前**加载，
+    daemon 的 `setcon u:r:magisk:s0` 才会成功。
+  - `env_check`（≥25210）要求 `preinit` 块设备；用 userdata 259:3 的
+    主次设备号 `mknod` 补齐。
+- 实测（冷启动 `run-root -m`）：`getenforce` = Enforcing；
+  `magisk -v` = `31.1:MAGISK:R`；`su -c 'id -u'` = 0；magiskd 运行中；
+  Magisk app UI 显示 `31.1 (31100)`（已安装）；`magisk --install-module`
+  成功写入 `/data/adb/modules`。
+- 会话级、重启清除仍按预期设计。

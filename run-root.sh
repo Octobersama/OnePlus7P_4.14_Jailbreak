@@ -67,17 +67,22 @@ ok "$DEV_TMP/$PAYLOAD"
 
 if [ "$MAGISK" = 1 ]; then
     MAGISK_BIN=${MAGISK_BIN:-artifacts/magisk/magisk}
+    MAGISK_STAGE=${MAGISK_STAGE:-artifacts/magisk/stage}
     [ -f "$MAGISK_BIN" ] || die "magisk binary missing: $MAGISK_BIN (run tooling/fetch-magisk.sh)"
+    [ -d "$MAGISK_STAGE/lib/arm64-v8a" ] || die "magisk stage missing: $MAGISK_STAGE (run tooling/fetch-magisk.sh)"
     "${ADB[@]}" push "$MAGISK_BIN" "$DEV_TMP/magisk" >/dev/null
+    "${ADB[@]}" push "$MAGISK_STAGE/lib/arm64-v8a" "$DEV_TMP/magisk-libs" >/dev/null
+    "${ADB[@]}" push "$MAGISK_STAGE/assets" "$DEV_TMP/magisk-assets" >/dev/null
     "${ADB[@]}" push scripts/device/magisk-setup.sh "$DEV_TMP/magisk-setup.sh" >/dev/null
     "${ADB[@]}" push scripts/device/magisk-seed.sh "$DEV_TMP/magisk-seed.sh" >/dev/null
-    step "start magisk daemon (tmpfs + root injection; about a minute)"
+    step "activate magisk (tmpfs + policy + Enforcing; about a minute)"
     "${ADB[@]}" shell "cd $DEV_TMP; chmod 755 magisk magisk-setup.sh magisk-seed.sh; LSPRIV_PERMISSIVE=1 LD_PRELOAD=./$PAYLOAD sh ./magisk-setup.sh" || true
     step "verify"
-    "${ADB[@]}" shell '/debug_ramdisk/magisk -v; /debug_ramdisk/magisk su -c "id"' | sed 's/^/  /'
-    "${ADB[@]}" shell 'ps -A -o PID,USER,NAME 2>/dev/null | grep magiskd; getenforce' | sed 's/^/  /'
-    ok "magisk su: /debug_ramdisk/magisk su -c '<cmd>' (session-scoped; reboot clears)"
-    ok "use the same binary path as the daemon (or run as root) so magiskd accepts the client"
+    "${ADB[@]}" shell 'getenforce; /debug_ramdisk/magisk -v; /debug_ramdisk/magisk su -c "id -u"' | sed 's/^/  /'
+    "${ADB[@]}" shell 'ps -A -o PID,USER,NAME 2>/dev/null | grep magiskd' | sed 's/^/  /'
+    "${ADB[@]}" shell 'getenforce' | tr -d '\r' | grep -qx Enforcing || die "SELinux is not Enforcing"
+    ok "magisk is installed for this session; su: /debug_ramdisk/magisk su -c '<cmd>'"
+    ok "Enforcing kept; reboot clears the session"
     exit 0
 fi
 
