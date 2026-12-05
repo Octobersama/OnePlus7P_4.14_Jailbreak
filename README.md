@@ -54,9 +54,11 @@ run-root.bat -s <serial>            # Windows
 # 3. 给指定应用进程 root（会临时 permissive）
 run-root.bat -s <serial> -r bin.mt.plus
 
-# 4. 会话级 root：启动 Magisk 守护（permissive；重启恢复）
+# 4. 会话级 root：启动 Magisk 守护（完成后 Enforcing；重启清除）
 tooling/fetch-magisk.sh v31.1 artifacts/magisk   # 首次：取 Magisk 二进制
 run-root.bat -s <serial> -m
+#   再激活 Zygisk（通用；内置或 Zygisk Next 由模块/标准 boot stage 处理）
+run-root.bat -s <serial> -m -z
 #   之后：/debug_ramdisk/magisk su -c 'id'
 ```
 

@@ -6,11 +6,12 @@
 #   ./run-root.sh                 # single attached device
 #   ./run-root.sh -s <serial>     # choose a device
 #   ./run-root.sh -m              # start Magisk's daemon (session root)
+#   ./run-root.sh -m -z           # ... and activate Zygisk (generic)
 #   ./run-root.sh -k              # keep the pushed payload on the device
 #   ./run-root.sh -h              # help
 #
-# Self mode keeps SELinux Enforcing. Magisk mode runs the daemon with
-# permissive SELinux (same trade-off as app mode); a reboot restores it.
+# Self mode keeps SELinux Enforcing. Magisk mode ends with Enforcing too;
+# a reboot clears the session.
 set -euo pipefail
 
 norm() { printf '%s' "$1" | tr '\\' '/'; }
@@ -26,13 +27,15 @@ cd "$ROOT"
 SERIAL=""
 KEEP=0
 MAGISK=0
+ZYG=0
 while [ $# -gt 0 ]; do
     case "$1" in
         -s|--serial) SERIAL=${2:-}; [ -n "$SERIAL" ] || { echo "-s needs a value" >&2; exit 2; }; shift 2 ;;
         -m|--magisk) MAGISK=1; shift ;;
+        -z|--zygisk) ZYG=1; shift ;;
         -k|--keep) KEEP=1; shift ;;
         -h|--help)
-            sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
             exit 0 ;;
         *) echo "unknown option: $1 (try -h)" >&2; exit 2 ;;
     esac
@@ -77,6 +80,12 @@ if [ "$MAGISK" = 1 ]; then
     "${ADB[@]}" push scripts/device/magisk-seed.sh "$DEV_TMP/magisk-seed.sh" >/dev/null
     step "activate magisk (tmpfs + policy + Enforcing; about a minute)"
     "${ADB[@]}" shell "cd $DEV_TMP; chmod 755 magisk magisk-setup.sh magisk-seed.sh; LSPRIV_PERMISSIVE=1 LD_PRELOAD=./$PAYLOAD sh ./magisk-setup.sh" || true
+    if [ "$ZYG" = 1 ]; then
+        "${ADB[@]}" push scripts/device/magisk-zygisk.sh "$DEV_TMP/magisk-zygisk.sh" >/dev/null
+        step "activate zygisk (generic: sepolicy + boot stages + zygote restart)"
+        "${ADB[@]}" shell "/debug_ramdisk/magisk su -c 'sh $DEV_TMP/magisk-zygisk.sh'" || true
+        sleep 2
+    fi
     step "verify"
     "${ADB[@]}" shell 'getenforce; /debug_ramdisk/magisk -v; /debug_ramdisk/magisk su -c "id -u"' | sed 's/^/  /'
     "${ADB[@]}" shell 'ps -A -o PID,USER,NAME 2>/dev/null | grep magiskd' | sed 's/^/  /'

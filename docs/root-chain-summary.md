@@ -137,21 +137,21 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
 - 模块页机制：`Tab.MODULES -> Info.env.isActive && LocalModule.loaded()`，
   `loaded()` 只检查 `/data/adb/modules` 是否存在；曾被 `--remove-modules`
   删掉后模块页消失，重建目录即恢复。
-- **Zygisk（内置，会话内可用，已实测）**：注入走 ART **native bridge**，
-  不是 ptrace。`magisk --post-fs-data`（`zygisk=1`、`bootloop=0`）把
-  magisk 二进制 magic-mount 成 `/system/lib64/libzygisk.so`；
-  `magisk resetprop ro.dalvik.vm.native.bridge libzygisk.so`；重启 zygote
-  后 app 进程 `ZYGISK_ENABLED=1`，App 主页显示 **Zygisk 启用**。
-  脚本：`scripts/device/magisk-zygisk.sh`。
-- **Zygisk Next（替代内置，已实测）**：`zygisksu` 1.5.3 + `zygisk_lsposed`。
-  需关闭内置（DB `zygisk=0`、`resetprop ro.dalvik.vm.native.bridge 0`）；
-  模块的 `sepolicy.rule` 由 magiskinit 在开机应用，运行期需手动
-  `magiskpolicy --live --apply`（zygote 的 `execmem` 等）；
-  模块先落在 `/data/adb/modules_update`；**重启 magiskd 后再发
-  `--post-fs-data`**（daemon 的 boot stage 只跑一次，同一 daemon 重发会被
-  跳过），运行其 post-fs-data/service 脚本拉起 `zn-daemon`；最后重启 zygote。
-  实测出现 `zn-nsdaemon-zygote`、`zn-zygisk-companion{32,64} zygisk_lsposed`。
-  脚本：`scripts/device/magisk-zygisknext.sh`。
+- **Zygisk（通用会话内激活，已实测）**：`scripts/device/magisk-zygisk.sh`
+  只做"启动期本应发生的事"，**不碰 Magisk 的 Zygisk 开关，也不安装/卸载
+  模块**：
+  1) 对 `/data/adb/modules/*/sepolicy.rule` 逐条
+     `magiskpolicy --live --apply`（zygote 的 `execmem` 等，Enforcing 下必需）；
+  2) 重启 magiskd（boot stage 每个 daemon 生命周期只跑一次，否则会被跳过）；
+  3) 发 `--post-fs-data` / `--service`：执行各模块脚本——Zygisk Next 的
+     `post-fs-data.sh` 拉起 `zn-daemon`；内置 Zygisk 则挂载 loader；
+  4) 发 `--zygote-restart`：内置 Zygisk 在此设置 native bridge prop；
+  5) 只重启 zygote（`kill -9 zygote`，init 拉起；app 重启，daemon 存活）。
+- **通用性**：provider 的差异完全由模块自己的脚本/内置注入处理，脚本只走
+  标准 Magisk boot stage。内置 Zygisk 需用户先在 App 打开开关（脚本不改）；
+  Zygisk Next 需模块已安装启用（脚本不动模块）。
+  实测 `run-root -m -z` 后：`zn-daemon`、`zn-nsdaemon-zygote`、
+  `zn-zygisk-companion{32,64} zygisk_lsposed` 出现，Enforcing 保持。
   注意：App 主页的 "Zygisk" 指示读的是**内置** Zygisk 的环境变量，
   Zygisk Next 正常工作时它仍显示"禁用"。
 - 持久性：上述 prop/daemon 都是运行期状态，软重启/重启后消失；要跨软重启

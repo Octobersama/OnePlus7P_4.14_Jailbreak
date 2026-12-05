@@ -22,6 +22,7 @@ set "SERIAL="
 set "KEEP=0"
 set "ROOT_APP="
 set "MAGISK=0"
+set "ZYG=0"
 
 :parse
 if "%~1"=="" goto ready
@@ -31,6 +32,8 @@ if /i "%~1"=="-r" goto arg_app
 if /i "%~1"=="--root-app" goto arg_app
 if /i "%~1"=="-m" (set "MAGISK=1" & shift & goto parse)
 if /i "%~1"=="--magisk" (set "MAGISK=1" & shift & goto parse)
+if /i "%~1"=="-z" (set "ZYG=1" & shift & goto parse)
+if /i "%~1"=="--zygisk" (set "ZYG=1" & shift & goto parse)
 if /i "%~1"=="-k" (set "KEEP=1" & shift & goto parse)
 if /i "%~1"=="--keep" (set "KEEP=1" & shift & goto parse)
 if /i "%~1"=="-h" goto usage
@@ -142,6 +145,11 @@ if errorlevel 1 (
 %ADB% push "%ROOT%scripts\device\magisk-seed.sh" "%DEV_TMP%/magisk-seed.sh" >nul
 echo ==^> activate magisk ^(tmpfs + policy + Enforcing; about a minute^)
 %ADB% shell "cd %DEV_TMP%; chmod 755 magisk magisk-setup.sh magisk-seed.sh; LSPRIV_PERMISSIVE=1 LD_PRELOAD=./%PAYLOAD_NAME% sh ./magisk-setup.sh"
+if "%ZYG%"=="1" (
+    %ADB% push "%ROOT%scripts\device\magisk-zygisk.sh" "%DEV_TMP%/magisk-zygisk.sh" >nul
+    echo ==^> activate zygisk ^(generic: sepolicy + boot stages + zygote restart^)
+    %ADB% shell "/debug_ramdisk/magisk su -c \"sh %DEV_TMP%/magisk-zygisk.sh\""
+)
 echo ==^> verify
 %ADB% shell "/debug_ramdisk/magisk -v"
 %ADB% shell "/debug_ramdisk/magisk su -c \"id -u\""
@@ -227,11 +235,12 @@ exit /b 0
 echo Usage: run-root.bat [options]
 echo.
 echo   -r, --root-app ^<pkg^>  launch the app and root its process (permissive)
-echo   -m, --magisk          start Magisk's daemon (session root, permissive)
+echo   -m, --magisk          start Magisk's daemon (session root, ends Enforcing)
+echo   -z, --zygisk          activate Zygisk after -m (generic)
 echo   -s, --serial ^<SN^>     adb serial (needed when several devices are attached)
 echo   -k, --keep            keep the pushed payload on the device
 echo   -h, --help            this help
 echo.
-echo Self mode keeps Enforcing. App and Magisk modes set permissive; a reboot
-echo restores everything.
+echo Self mode and Magisk mode end with Enforcing; app mode is permissive.
+echo A reboot clears everything.
 exit /b 0

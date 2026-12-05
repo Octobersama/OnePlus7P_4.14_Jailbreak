@@ -459,3 +459,21 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   内置 Zygisk 的环境变量；Zygisk Next 不受影响。
 - 脚本：`scripts/device/magisk-zygisknext.sh`；仍是会话级，软重启后需重新
   激活（`run-root -m` + 该脚本）。
+
+## 2026-12-05（通用 Zygisk 激活 + -z）
+
+- 新增通用脚本 `scripts/device/magisk-zygisk.sh`：**不碰 Magisk 的 Zygisk
+  开关、不安装/卸载模块**，只做启动期本应发生的事：
+  1) 应用 `/data/adb/modules/*/sepolicy.rule`；
+  2) 重启 magiskd（boot stage 每个 daemon 只跑一次）；
+  3) `--post-fs-data` / `--service`（执行模块脚本：Zygisk Next 拉起
+     `zn-daemon`；内置 Zygisk 挂载 loader）；
+  4) `--zygote-restart`（内置 Zygisk 设置 native bridge prop）；
+  5) 只重启 zygote。
+- `run-root -m -z` 端到端验证：Enforcing、`31.1:MAGISK:R`、`su`、以及
+  `zn-daemon` + `zn-nsdaemon-zygote` + `zn-zygisk-companion{32,64}
+  zygisk_lsposed`。
+- 删除专用 `magisk-zygisknext.sh`，统一为通用脚本。
+- LSPosed：模块已被 zn 加载（companions 可见），但 manager 在 zygote 重启后
+  显示"未安装"——`lspd` 随旧 system_server 退出后新的未起，待解锁复查；
+  若仍不行再查 system_server 内 LSPosedService 的加载与 sepolicy。
