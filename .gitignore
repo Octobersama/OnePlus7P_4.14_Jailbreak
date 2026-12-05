@@ -31,3 +31,7 @@ research/perf_PoC/
 .DS_Store
 *.swp
 
+
+# transient UI dumps
+ui.xml
+app.png

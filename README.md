@@ -32,7 +32,7 @@ ABI:    arm64-v8a
 | CVE-2026-43499 链路 | **可用**：sigreturn 栈覆盖 + configfs 读写原语 + `cred` 改写，`uid=0(root)`，SELinux 保持 `Enforcing` |
 | 任意内核 R/W | **可用**（毫秒级窗口；写后立即还原并校验） |
 | 应用级 root | **可用**：`run-root -r <package>` 给指定应用进程 root（测试期 `permissive`） |
-| Magisk 会话级 root | **可用**：`run-root -m` 激活完整环境（`Enforcing`、magiskd、PATH 里的 su、模块安装 CLI 已验证；app UI 待解锁确认） |
+| Magisk 会话级 root | **可用**：`run-root -m` 激活完整环境（`Enforcing`、app 已安装、su、模块页、授权正常）；Zygisk 会话内可启用 |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
 | KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
 | 生命周期 | 会话级（**预期设计**）：重启清除，不留持久痕迹 |

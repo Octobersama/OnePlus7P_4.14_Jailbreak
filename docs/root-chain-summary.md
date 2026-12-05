@@ -132,11 +132,19 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
 - 实测（冷启动，`run-root -m`）：`getenforce` = `Enforcing`；
   `magisk -v` = `31.1:MAGISK:R`；`su -c 'id -u'` = 0；`magiskd` 运行中；
   应用层 `/system/product/bin/su` 与 daemon 同 inode，app 走 PATH 即可。
-- 应用（**手工流程**已验证）：Magisk app UI 实测显示 `31.1 (31100)`
-  （已安装）；脚本流程下 shell 侧全部条件（Enforcing、`su`、`magiskd`、
-  magic mount 的 PATH su）均已验证，**app UI 待在解锁的设备上确认**。
-- root 授权管理与模块页：待用户解锁后实机确认；模块安装 CLI
-  （`magisk --install-module`）已验证写入 `/data/adb/modules`。
+- 应用（已解锁实测）：Magisk app UI 显示 `31.1 (31100)`（已安装）；
+  给 MT 管理器的 root 授权正常；模块页在 `/data/adb/modules` 存在时显示。
+- 模块页机制：`Tab.MODULES -> Info.env.isActive && LocalModule.loaded()`，
+  `loaded()` 只检查 `/data/adb/modules` 是否存在；曾被 `--remove-modules`
+  删掉后模块页消失，重建目录即恢复。
+- **Zygisk（会话内可用，已实测）**：注入走 ART **native bridge**，不是
+  ptrace。`magisk --post-fs-data`（`zygisk=1`、`bootloop=0`）把 magisk
+  二进制 magic-mount 成 `/system/lib64/libzygisk.so`；
+  `magisk resetprop ro.dalvik.vm.native.bridge libzygisk.so`；重启 zygote
+  后 app 进程 `ZYGISK_ENABLED=1`，App 主页显示 **Zygisk 启用**。
+  脚本：`scripts/device/magisk-zygisk.sh`。
+  注意：prop 与 daemon 都是运行期状态，软重启/重启后消失，需要重新激活
+  并重跑该脚本；要跨软重启只能走 boot-patched Magisk 或 KSU 内核模块。
 - 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；
   因此 `su` 必须来自 magic-mount 的 PATH 目录或 `/debug_ramdisk/magisk`。
 - 关键修复：`cred->securebits`（cred+36）默认 `0x2f` 含 `SECBIT_NOROOT`；

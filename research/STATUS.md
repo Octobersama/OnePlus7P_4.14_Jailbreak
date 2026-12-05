@@ -431,3 +431,18 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   待在解锁设备上确认）；`magisk --install-module`
   成功写入 `/data/adb/modules`。
 - 会话级、重启清除仍按预期设计。
+
+## 2026-12-05（模块页修复 + Zygisk 会话内启用）
+
+- **模块页消失的根因**：`Tab.MODULES` 要求
+  `Info.env.isActive && LocalModule.loaded()`，而 `loaded()` 只检查
+  `/data/adb/modules` 是否存在。此前用 `--remove-modules` 测试时删掉了
+  该目录，重建后模块页立即恢复（无需重启 daemon）。
+- **Zygisk 机制**：走 ART **native bridge**（不是 ptrace）。
+  步骤：DB `zygisk=1`、`bootloop=0` → `--post-fs-data`（magic-mount
+  `/system/lib64/libzygisk.so`，即 magisk 二进制）→
+  `resetprop ro.dalvik.vm.native.bridge libzygisk.so` → 重启 zygote。
+- **实测**：app 主页显示 **Zygisk 启用**（`ZYGISK_ENABLED=1`）。
+- 局限：prop 与 daemon 都是运行期状态，软重启/重启后消失；跨软重启需
+  boot-patched Magisk 或 KSU 内核模块。脚本：
+  `scripts/device/magisk-zygisk.sh`。
