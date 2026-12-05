@@ -145,9 +145,12 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
   脚本：`scripts/device/magisk-zygisk.sh`。
 - **Zygisk Next（替代内置，已实测）**：`zygisksu` 1.5.3 + `zygisk_lsposed`。
   需关闭内置（DB `zygisk=0`、`resetprop ro.dalvik.vm.native.bridge 0`）；
-  模块先落在 `/data/adb/modules_update`，运行其 post-fs-data/service 脚本
-  拉起 `zn-daemon`，重启 zygote 后出现 `zn-nsdaemon-zygote` 与
-  `zn-zygisk-companion64 zygisk_lsposed`，说明注入成功。
+  模块的 `sepolicy.rule` 由 magiskinit 在开机应用，运行期需手动
+  `magiskpolicy --live --apply`（zygote 的 `execmem` 等）；
+  模块先落在 `/data/adb/modules_update`；**重启 magiskd 后再发
+  `--post-fs-data`**（daemon 的 boot stage 只跑一次，同一 daemon 重发会被
+  跳过），运行其 post-fs-data/service 脚本拉起 `zn-daemon`；最后重启 zygote。
+  实测出现 `zn-nsdaemon-zygote`、`zn-zygisk-companion{32,64} zygisk_lsposed`。
   脚本：`scripts/device/magisk-zygisknext.sh`。
   注意：App 主页的 "Zygisk" 指示读的是**内置** Zygisk 的环境变量，
   Zygisk Next 正常工作时它仍显示"禁用"。
