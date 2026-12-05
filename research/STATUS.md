@@ -477,3 +477,13 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
 - LSPosed：模块已被 zn 加载（companions 可见），但 manager 在 zygote 重启后
   显示"未安装"——`lspd` 随旧 system_server 退出后新的未起，待解锁复查；
   若仍不行再查 system_server 内 LSPosedService 的加载与 sepolicy。
+
+## 2026-12-05（通用 Zygisk：清理旧代 daemon；LSPosed 已验证）
+
+- 通用脚本在重放 stage 前清理旧的 `zn-*` 进程，避免多代 daemon 并存；
+  实测只剩 1 个 `zn-daemon`。
+- **干净一次** `run-root -m -z`（开机后首次激活）：`lspd` 启动，
+  LSPosed manager 显示"已激活 2.2.2 (7954)"，Dex 优化器"支持（已挂载）"。
+- 此前反复 `kill zygote` 会让 `lspd` 随旧 `system_server` 崩溃且不再自动
+  重启（manager 显示"未安装"）；重走一次干净激活即可。
+- 注意：zygote 重启后 Keyguard 会重新锁屏，UI 验证需解锁。

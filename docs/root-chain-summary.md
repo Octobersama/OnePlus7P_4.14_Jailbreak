@@ -154,6 +154,12 @@ KernelSU 需要解锁刷机；官方 late-load 仅 GKI，故改用 Magisk 的运
   `zn-zygisk-companion{32,64} zygisk_lsposed` 出现，Enforcing 保持。
   注意：App 主页的 "Zygisk" 指示读的是**内置** Zygisk 的环境变量，
   Zygisk Next 正常工作时它仍显示"禁用"。
+- **LSPosed**：干净一次 `run-root -m -z`（开机后首次激活）下 `lspd` 起来，
+  LSPosed manager 显示"已激活 2.2.2 (7954)"。反复 `kill zygote` 会让
+  `lspd` 随旧 `system_server` 崩溃且不再自动重启（manager 显示未安装），
+  此时重新走一次干净激活即可。zygote 重启后 Keyguard 会重新锁屏，需解锁
+  后再看 UI。
+  脚本内会在重放 stage 前清理旧的 `zn-*` 进程，避免多代 daemon 并存。
 - 持久性：上述 prop/daemon 都是运行期状态，软重启/重启后消失；要跨软重启
   只能走 boot-patched Magisk（需解锁 BL）或 KSU 内核模块。
 - 客户端校验：magiskd 只接受**同一二进制 inode** 的客户端（或 uid 0）；

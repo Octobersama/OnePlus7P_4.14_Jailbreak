@@ -13,6 +13,10 @@ MP=/data/adb/magisk/magiskpolicy
 for rule in /data/adb/modules/*/sepolicy.rule; do
     [ -f "$rule" ] && $MP --live --apply "$rule" 2>/dev/null
 done
+# drop earlier Zygisk Next generations before replaying the stage
+for p in $(ps -A -o PID,NAME 2>/dev/null | awk '$2 ~ /^zn-/ {print $1}'); do
+    kill -9 "$p" 2>/dev/null
+done
 kill -9 $(pidof magiskd) 2>/dev/null
 sleep 1
 setsid $M --daemon >/data/local/tmp/magiskd.log 2>&1 < /dev/null &

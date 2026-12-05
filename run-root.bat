@@ -10,8 +10,8 @@ rem   run-root.bat -s <serial>        choose a device
 rem   run-root.bat -k                 keep the pushed payload
 rem   run-root.bat -h                 help
 rem
-rem Self mode keeps SELinux Enforcing. App mode (-r) and Magisk mode (-m)
-rem set permissive; a reboot restores everything.
+rem Self mode and Magisk mode (-m) end with SELinux Enforcing. App mode (-r)
+rem is permissive while in use. A reboot clears the session.
 setlocal EnableExtensions EnableDelayedExpansion
 set "ROOT=%~dp0"
 set "DEV_TMP=/data/local/tmp"
