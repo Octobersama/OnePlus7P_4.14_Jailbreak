@@ -515,3 +515,11 @@ Enforcing；干净启动时 crash buffer 为 0，可复现。
   检测输出 `builtin=0 modules=1 lsp=1`；完成后 Enforcing、magiskd、
   zn-daemon、lspd 均在，LSPosed manager 显示"已激活 2.2.2 (7954)"。
 - README 更新默认用法与状态表，鸣谢追加 LINUX.DO 社区。
+
+## 2026-12-06（收尾整理；接入结论存档）
+
+- 记录 zygote 重启后的衔接结论：supervisor 两段式（cred 改写后 fork +
+  `setsid` 脱离 app 进程组，重启后再执行 magisk `--service` 与 LSPosed 修复），
+  见 `research/LSPRIVILEGE_INTEGRATION.md`。
+- 清理临时文件；README 状态表补 LSPrivilege 接入行，日期更新为 2026-12-06。
+- 子仓库本轮工作收尾，下一步开始 LSPrivilege 接入（L 级流程，先做差距分析）。

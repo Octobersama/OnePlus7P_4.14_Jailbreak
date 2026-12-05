@@ -25,7 +25,7 @@ ABI:    arm64-v8a
 
 官方内核源码：<https://github.com/OnePlusOSS/android_kernel_oneplus_sm8150>。
 
-## 当前状态（2026-12-05）
+## 当前状态（2026-12-06）
 
 | 项目 | 结果 |
 |---|---|
@@ -36,6 +36,7 @@ ABI:    arm64-v8a
 | Zygisk（会话内） | **可用**：自动检测“内置 Zygisk 已开”或“已装 Zygisk 相关模块”才做 zygote 重启；`-z` 跳过检测强制执行 |
 | LSPosed（会话内） | **可用**：检测到 LSPosed 才做 bridge 修复；`-lsp` 强制。manager 显示“已激活 2.2.2 (7954)” |
 | 系统副作用 | 无：boot_id 不变、crash buffer 0 条、ashmem open/mmap 正常、Settings 正常 |
+| LSPrivilege 接入 | **未开始**：参考实现与接入笔记就绪，见 [research/LSPRIVILEGE_INTEGRATION.md](research/LSPRIVILEGE_INTEGRATION.md) |
 | KernelSU | **调研完成**：官方 v1.0+ 仅 GKI；本机需 KernelSU-Next legacy 手动 hook + 源码编译 + 解锁刷 boot，见 [research/KERNELSU_PLAN.md](research/KERNELSU_PLAN.md) |
 | 生命周期 | 会话级（**预期设计**）：重启清除，不留持久痕迹 |
 | Enforcing 目标 | root 完成后保持 `Enforcing`：默认/-m/-z/-lsp 均满足；仅 `-r` 应用模式为会话 permissive |
